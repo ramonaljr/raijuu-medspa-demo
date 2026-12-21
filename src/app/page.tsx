@@ -2,9 +2,9 @@ import { PremiumShell } from "@/components/premium/premium-shell";
 import { PremiumNav } from "@/components/premium/premium-nav";
 import { HeroGlow } from "@/components/premium/hero-glow";
 import { TreatmentsCoral } from "@/components/premium/treatments-coral";
-import { ProtocolMatcher } from "@/components/premium/protocol-matcher";
-import { RitualPractitioners } from "@/components/premium/ritual-practitioners";
-import { ReviewsVisit } from "@/components/premium/reviews-visit";
+import { ExperienceResults } from "@/components/premium/experience-results";
+import { EditorialSheet } from "@/components/premium/editorial-sheet";
+import { ClosingSpirograph } from "@/components/premium/closing-spirograph";
 import { SiteFooter } from "@/components/site-footer";
 
 export default function HomePage() {
@@ -14,9 +14,9 @@ export default function HomePage() {
       <main>
         <HeroGlow />
         <TreatmentsCoral />
-        <ProtocolMatcher />
-        <RitualPractitioners />
-        <ReviewsVisit />
+        <ExperienceResults />
+        <EditorialSheet />
+        <ClosingSpirograph />
       </main>
       <SiteFooter tone="dark" />
     </PremiumShell>

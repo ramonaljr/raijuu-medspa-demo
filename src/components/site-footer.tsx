@@ -29,7 +29,7 @@ export function SiteFooter({ tone = "dark" }: SiteFooterProps) {
       className={`pb-28 pt-16 sm:pt-20 ${
         isLight
           ? "border-t border-line bg-stone text-ink"
-          : "solene-grid-dark border-t border-white/10 bg-evergreen text-pure"
+          : "border-t border-white/10 bg-evergreen text-pure"
       }`}
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
@@ -117,11 +117,11 @@ export function SiteFooter({ tone = "dark" }: SiteFooterProps) {
               <ul className="mt-4 space-y-3 text-sm">
                 {[
                   { href: "/#treatments", label: "Treatments" },
-                  { href: "/#protocol-matcher", label: "Glow Matcher" },
-                  { href: "/#ritual", label: "The Ritual" },
-                  { href: "/#team", label: "Practitioners" },
-                  { href: "/#reviews", label: "Guest Stories" },
-                  { href: "/#faq", label: "FAQ" },
+                  { href: "/#results", label: "Results" },
+                  { href: "/#about", label: "About" },
+                  { href: "/#team", label: "Our Team" },
+                  { href: "/#pricing", label: "Pricing" },
+                  { href: "/#faq", label: "FAQs" },
                 ].map((item) => (
                   <li key={item.href}>
                     <Link
@@ -203,7 +203,7 @@ export function SiteFooter({ tone = "dark" }: SiteFooterProps) {
                 <li className="font-mono text-[13px] tabular-nums">
                   {BRAND.phone}
                 </li>
-                <li className="break-all">{BRAND.email}</li>
+                <li className="text-[12.5px] whitespace-nowrap">{BRAND.email}</li>
                 <li className={isLight ? "text-muted-ink" : "text-white/60"}>
                   {BRAND.hours}
                 </li>

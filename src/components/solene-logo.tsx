@@ -27,13 +27,13 @@ export function SoleneLogo({
 
   const emblemBg =
     tone === "light"
-      ? "#12352D"
+      ? "#0C312C"
       : tone === "coral"
         ? "rgba(255,255,255,0.22)"
-        : "#0A241E";
+        : "#F2583B";
 
-  const petalColor = tone === "coral" ? "#FFFFFF" : "#EE5F3E";
-  const coreColor = tone === "coral" ? "#FCE7DD" : "#FCE7DD";
+  const petalColor = tone === "coral" ? "#FFFFFF" : tone === "light" ? "#F2583B" : "#FFFFFF";
+  const coreColor = tone === "coral" ? "#FCEAE2" : tone === "light" ? "#FCEAE2" : "#06231F";
 
   return (
     <span className={`inline-flex items-center gap-2.5 ${className}`}>

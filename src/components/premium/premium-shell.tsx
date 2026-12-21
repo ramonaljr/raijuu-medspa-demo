@@ -24,8 +24,8 @@ export function useSafeReducedMotion(): boolean {
  */
 export function BlossomMark({
   className = "h-5 w-5",
-  petalColor = "#EE5F3E",
-  coreColor = "#FCE7DD",
+  petalColor = "#F2583B",
+  coreColor = "#FCEAE2",
 }: {
   className?: string;
   petalColor?: string;

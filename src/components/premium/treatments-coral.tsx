@@ -1,134 +1,112 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import {
-  AnimatePresence,
-  motion,
-  useScroll,
-  useTransform,
-} from "motion/react";
-import {
-  ArrowRight,
-  ArrowUpRight,
-  Check,
-  Clock,
-  Sparkles,
-  X,
-} from "lucide-react";
+import { AnimatePresence, motion } from "motion/react";
+import { ArrowRight, Check, X } from "lucide-react";
 import {
   MEDSPA_TREATMENTS,
+  MEDIA,
   type MedspaTreatment,
 } from "@/lib/solene-data";
 import { useSafeReducedMotion } from "@/components/premium/premium-shell";
 
-function TreatmentPeachCard({
+/* Harmonised Elunora card imagery using staged Asian skincare + clinical suite assets */
+const CARD_MEDIA: Record<string, string> = {
+  neuromodulators: MEDIA.treatLaser,
+  "skin-collagen": MEDIA.case03,
+  "laser-light": MEDIA.case01,
+  "clinical-facials": MEDIA.treatFacial,
+  "cellular-wellness": MEDIA.treatWellness,
+};
+
+const CARD_CTA_LABEL: Record<string, string> = {
+  neuromodulators: "Explore Injectables",
+  "skin-collagen": "Explore Skin Treatments",
+  "laser-light": "Explore Laser & Light",
+  "clinical-facials": "Explore Facials",
+  "cellular-wellness": "Explore Wellness",
+};
+
+const CARD_SHORT_TITLES: Record<string, string> = {
+  neuromodulators: "Injectables",
+  "skin-collagen": "Skin & Collagen",
+  "laser-light": "Laser & Light",
+  "clinical-facials": "Facials",
+  "cellular-wellness": "Wellness",
+};
+
+const CARD_SHORT_DESC: Record<string, string> = {
+  neuromodulators:
+    "Subtle, personalised treatments designed to soften, restore and refine facial features.",
+  "skin-collagen":
+    "Skin-focused treatments that support texture, hydration and a healthy-looking glow.",
+  "laser-light":
+    "Technology-led options for tone, texture, visible redness and sun damage.",
+  "clinical-facials":
+    "Restorative facial rituals tailored to your skin's needs and your moment of calm.",
+  "cellular-wellness":
+    "A considered collection of body and wellbeing services to complement your self-care.",
+};
+
+function ElunoraTreatmentCard({
   treatment,
-  index,
-  scrollYProgress,
-  reducedMotion,
   onSelect,
-  className = "",
+  wide = false,
 }: {
   treatment: MedspaTreatment;
-  index: number;
-  scrollYProgress: ReturnType<typeof useScroll>["scrollYProgress"];
-  reducedMotion: boolean;
   onSelect: (t: MedspaTreatment) => void;
-  className?: string;
+  wide?: boolean;
 }) {
-  // Staggered continuous scroll-linked clipPath reveal (gentle, never cuts text mid-viewport)
-  const start = Math.min(0.05 + index * 0.08, 0.38);
-  const end = Math.min(start + 0.34, 0.78);
-
-  const clipPath = useTransform(
-    scrollYProgress,
-    [start, end],
-    ["inset(7% 0% 0% 0% round 28px)", "inset(0% 0% 0% 0% round 28px)"]
-  );
-  const liftY = useTransform(scrollYProgress, [start, end], [24, 0]);
+  const imageSrc = CARD_MEDIA[treatment.id] ?? treatment.image;
+  const title = CARD_SHORT_TITLES[treatment.id] ?? treatment.category;
+  const desc = CARD_SHORT_DESC[treatment.id] ?? treatment.subtitle;
+  const cta = CARD_CTA_LABEL[treatment.id] ?? `Explore ${treatment.category}`;
 
   return (
-    <motion.div
-      style={
-        reducedMotion
-          ? undefined
-          : {
-              clipPath,
-              y: liftY,
-            }
-      }
-      className={`will-change-transform ${className}`}
+    <button
+      type="button"
+      onClick={() => onSelect(treatment)}
+      className="group flex h-full w-full flex-col overflow-hidden rounded-[22px] border border-white/40 bg-[#FCEAE2] p-2.5 text-left shadow-[0_18px_44px_-26px_rgba(6,35,31,0.3)] transition-all duration-300 hover:-translate-y-1 hover:bg-[#FDF0EA] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pure sm:p-3"
     >
-      <button
-        type="button"
-        onClick={() => onSelect(treatment)}
-        className="group flex h-full w-full flex-col justify-between rounded-[28px] border border-white/60 bg-peach p-6 text-left shadow-[0_20px_50px_-28px_rgba(10,36,30,0.28)] transition-all duration-300 hover:-translate-y-1 hover:bg-[#FDECE4] hover:shadow-[0_28px_60px_-24px_rgba(10,36,30,0.34)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-evergreen sm:p-7"
+      <div
+        className={`relative w-full overflow-hidden rounded-[16px] bg-stone/70 ${
+          wide ? "aspect-[16/9.6]" : "aspect-[4/3.1]"
+        }`}
       >
+        <img
+          src={imageSrc}
+          alt={title}
+          loading="lazy"
+          className="h-full w-full object-cover object-[50%_26%] transition-transform duration-700 group-hover:scale-[1.04]"
+        />
+        <span className="absolute left-3 top-3 inline-flex h-6 min-w-6 items-center justify-center rounded-full bg-pure/92 px-2 font-mono text-[10px] font-semibold text-ink shadow-sm backdrop-blur-sm">
+          {treatment.number}
+        </span>
+      </div>
+
+      <div className="flex flex-1 flex-col justify-between px-2.5 pt-4 pb-2.5">
         <div>
-          <div className="flex items-start justify-between gap-4">
-            <span className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-coral">
-              <span>{treatment.number}</span>
-              <span className="text-evergreen/30">/</span>
-              <span className="text-evergreen/75">{treatment.category}</span>
-            </span>
-
-            <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-pure text-evergreen shadow-sm transition-all duration-300 group-hover:bg-evergreen group-hover:text-pure">
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-            </span>
-          </div>
-
-          <h3 className="mt-5 text-2xl font-semibold leading-tight tracking-[-0.025em] text-evergreen sm:text-[1.65rem]">
-            {treatment.title}
+          <h3 className="text-[1.15rem] font-semibold tracking-[-0.02em] text-ink sm:text-[1.22rem]">
+            {title}
           </h3>
-
-          <p className="mt-2.5 text-sm leading-relaxed text-ink/75">
-            {treatment.subtitle}
+          <p className="mt-1.5 text-[12.5px] leading-[1.55] text-ink/70 sm:text-[13px]">
+            {desc}
           </p>
-
-          {/* Compact image preview */}
-          <div className="mt-5 overflow-hidden rounded-[20px] bg-stone/60">
-            <img
-              src={treatment.image}
-              alt={treatment.title}
-              loading="lazy"
-              className="aspect-[16/9] w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
-            />
-          </div>
         </div>
 
-        <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-evergreen/10 pt-4">
-          <div className="flex flex-wrap items-center gap-3 text-xs font-medium text-evergreen/80">
-            <span className="inline-flex items-center gap-1.5">
-              <Clock className="h-3.5 w-3.5 text-coral" aria-hidden="true" />
-              {treatment.duration}
-            </span>
-            <span className="h-1 w-1 rounded-full bg-evergreen/25" aria-hidden="true" />
-            <span className="font-mono text-[11px] font-semibold text-evergreen">
-              {treatment.startingPriceLabel}
-            </span>
-          </div>
-
-          <span className="inline-flex items-center gap-1 text-xs font-semibold text-coral transition-transform duration-300 group-hover:translate-x-0.5">
-            View guide
-            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-          </span>
-        </div>
-      </button>
-    </motion.div>
+        <p className="mt-3.5 text-[12px] font-medium text-coral transition-colors group-hover:text-coral-hover">
+          {cta}
+        </p>
+      </div>
+    </button>
   );
 }
 
 export function TreatmentsCoral() {
   const reducedMotion = useSafeReducedMotion();
-  const sectionRef = useRef<HTMLElement | null>(null);
   const [activeTreatment, setActiveTreatment] =
     useState<MedspaTreatment | null>(null);
-
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start 92%", "center 48%"],
-  });
 
   useEffect(() => {
     if (!activeTreatment) return;
@@ -150,71 +128,58 @@ export function TreatmentsCoral() {
   return (
     <section
       id="treatments"
-      ref={sectionRef}
       aria-labelledby="treatments-heading"
-      className="relative scroll-mt-20 overflow-hidden bg-coral py-20 sm:py-28"
+      className="relative scroll-mt-20 bg-coral pt-14 pb-20 sm:pt-20 sm:pb-24"
     >
-      {/* Subtle tonal circles inside Elunora coral band */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -left-24 top-12 h-80 w-80 rounded-full bg-white/[0.08] blur-2xl"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-28 right-0 h-96 w-96 rounded-full bg-evergreen/[0.12] blur-3xl"
-      />
-
-      <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-        {/* Header */}
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-2xl">
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/14 px-3.5 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-pure backdrop-blur-sm">
-              <Sparkles className="h-3 w-3 text-peach" aria-hidden="true" />
-              Curated Treatment Menu
-            </span>
-            <h2
-              id="treatments-heading"
-              className="mt-4 text-3xl font-semibold leading-[1.06] tracking-[-0.03em] text-pure sm:text-5xl"
-            >
-              Find the care that{" "}
-              <em className="font-serif text-[1.1em] font-normal italic tracking-[-0.015em] text-peach">
-                feels right.
-              </em>
-            </h2>
-          </div>
-
-          <p className="max-w-md text-sm leading-relaxed text-pure/90 sm:text-[15px]">
-            Five focused clinical categories designed around skin health,
-            measured artistry, and effortless recovery. Select any card to read
-            the full treatment guide and plan details.
+      <div className="mx-auto max-w-[1160px] px-5 sm:px-8 lg:px-10">
+        {/* Centered Header */}
+        <div className="mx-auto max-w-2xl text-center">
+          <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-pure/82 sm:text-[11px]">
+            The Treatment Menu
+          </p>
+          <h2
+            id="treatments-heading"
+            className="mt-3 text-[2.25rem] font-medium leading-[1.08] tracking-[-0.03em] text-pure sm:text-[2.95rem]"
+          >
+            Find the care that feels right.
+          </h2>
+          <p className="mx-auto mt-3.5 max-w-xl text-[14.5px] leading-[1.6] text-pure/88 sm:text-[15px]">
+            Explore a considered collection of treatments for skin health,
+            facial balance and everyday wellbeing. Your practitioner will help
+            you understand the options and decide what suits your goals.
           </p>
         </div>
 
-        {/* Elunora 3-Top + 2-Bottom Peach Card Grid */}
-        <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {topRow.map((treatment, idx) => (
-            <TreatmentPeachCard
+        {/* 3-Top + 2-Bottom Soft Blush Framed Cards */}
+        <div className="mt-12 grid gap-4 md:grid-cols-3 sm:gap-5">
+          {topRow.map((treatment) => (
+            <ElunoraTreatmentCard
               key={treatment.id}
               treatment={treatment}
-              index={idx}
-              scrollYProgress={scrollYProgress}
-              reducedMotion={reducedMotion}
               onSelect={setActiveTreatment}
             />
           ))}
         </div>
 
-        <div className="mt-5 grid gap-5 md:grid-cols-2">
-          {bottomRow.map((treatment, idx) => (
-            <TreatmentPeachCard
+        <div className="mt-4 grid gap-4 md:grid-cols-2 sm:mt-5 sm:gap-5">
+          {bottomRow.map((treatment) => (
+            <ElunoraTreatmentCard
               key={treatment.id}
               treatment={treatment}
-              index={idx + 3}
-              scrollYProgress={scrollYProgress}
-              reducedMotion={reducedMotion}
               onSelect={setActiveTreatment}
+              wide
             />
           ))}
+        </div>
+
+        {/* Centered Crisp White Pill CTA */}
+        <div className="mt-10 flex justify-center sm:mt-12">
+          <Link
+            href="/funnel"
+            className="inline-flex items-center justify-center rounded-full bg-pure px-6 py-3 text-[13px] font-semibold text-ink shadow-[0_12px_28px_-14px_rgba(6,35,31,0.3)] transition-colors hover:bg-peach"
+          >
+            View the Full Treatment Menu
+          </Link>
         </div>
       </div>
 
@@ -238,30 +203,28 @@ export function TreatmentsCoral() {
               initial={
                 reducedMotion
                   ? { opacity: 1 }
-                  : { opacity: 0, y: 20, scale: 0.97 }
+                  : { opacity: 0, y: 18, scale: 0.97 }
               }
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={
                 reducedMotion
                   ? { opacity: 0 }
-                  : { opacity: 0, y: 16, scale: 0.98 }
+                  : { opacity: 0, y: 14, scale: 0.98 }
               }
-              transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="relative max-h-[88vh] w-full max-w-2xl overflow-y-auto rounded-[30px] border border-line bg-pure shadow-[0_36px_90px_-24px_rgba(10,36,30,0.5)]"
+              className="relative max-h-[88vh] w-full max-w-2xl overflow-y-auto rounded-[28px] border border-line bg-pure shadow-[0_36px_90px_-24px_rgba(6,35,31,0.5)]"
             >
-              {/* Modal Image Header */}
-              <div className="relative aspect-[16/8.2] overflow-hidden bg-stone">
+              <div className="relative aspect-[16/8.2] overflow-hidden bg-surface">
                 <img
-                  src={activeTreatment.image}
+                  src={CARD_MEDIA[activeTreatment.id] ?? activeTreatment.image}
                   alt={activeTreatment.title}
-                  className="h-full w-full object-cover"
+                  className="h-full w-full object-cover object-top"
                 />
                 <div
                   aria-hidden="true"
                   className="absolute inset-0 bg-gradient-to-t from-evergreen/75 via-evergreen/20 to-transparent"
                 />
-
                 <button
                   type="button"
                   onClick={() => setActiveTreatment(null)}
@@ -270,9 +233,8 @@ export function TreatmentsCoral() {
                 >
                   <X className="h-4.5 w-4.5" aria-hidden="true" />
                 </button>
-
                 <div className="absolute bottom-5 left-6 right-6 text-pure">
-                  <span className="inline-flex items-center gap-2 rounded-full bg-coral px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-pure">
+                  <span className="inline-flex items-center rounded-full bg-coral px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-pure">
                     {activeTreatment.number} · {activeTreatment.category}
                   </span>
                   <h3
@@ -284,10 +246,8 @@ export function TreatmentsCoral() {
                 </div>
               </div>
 
-              {/* Modal Body */}
               <div className="p-6 sm:p-8">
-                {/* Key Meta Strip */}
-                <div className="grid grid-cols-3 gap-3 rounded-[20px] border border-line bg-stone p-4">
+                <div className="grid grid-cols-3 gap-3 rounded-[18px] border border-line bg-surface p-4">
                   <div>
                     <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted-ink">
                       Duration
@@ -314,7 +274,6 @@ export function TreatmentsCoral() {
                   </div>
                 </div>
 
-                {/* Highlights */}
                 <div className="mt-6">
                   <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-coral">
                     Included Clinical Protocol
@@ -323,7 +282,7 @@ export function TreatmentsCoral() {
                     {activeTreatment.highlights.map((item) => (
                       <li
                         key={item}
-                        className="flex items-start gap-2 rounded-xl bg-peach/55 px-3 py-2.5 text-xs font-medium text-evergreen"
+                        className="flex items-start gap-2 rounded-xl bg-peach/65 px-3 py-2.5 text-xs font-medium text-evergreen"
                       >
                         <Check
                           className="mt-0.5 h-3.5 w-3.5 shrink-0 text-coral"
@@ -335,19 +294,17 @@ export function TreatmentsCoral() {
                   </ul>
                 </div>
 
-                {/* 3-Paragraph Guide */}
                 <div className="mt-6 space-y-3.5 text-sm leading-relaxed text-muted-ink">
                   {activeTreatment.guideParagraphs.map((para, idx) => (
                     <p key={idx}>{para}</p>
                   ))}
                 </div>
 
-                {/* Actions */}
                 <div className="mt-8 flex flex-col gap-3 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
                   <button
                     type="button"
                     onClick={() => setActiveTreatment(null)}
-                    className="rounded-full border border-line px-5 py-3 text-sm font-medium text-evergreen transition-colors hover:bg-stone"
+                    className="rounded-full border border-line px-5 py-3 text-sm font-medium text-evergreen transition-colors hover:bg-surface"
                   >
                     Back to menu
                   </button>

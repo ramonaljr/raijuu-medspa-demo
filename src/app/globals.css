@@ -1,30 +1,30 @@
 @import "tailwindcss";
 
 @theme inline {
-  /* Elunora-Inspired Solene Aesthetics Palette */
+  /* Elunora-Matched Solene Aesthetics Palette */
   --color-canvas: #ffffff;
   --color-pure: #ffffff;
-  --color-stone: #f6f4ef;
-  --color-stone-deep: #ece8df;
-  --color-surface: #f6f4ef;
-  --color-line: #e6e1d7;
-  --color-line-strong: #d4cdbf;
+  --color-stone: #f8f3f0;
+  --color-stone-deep: #efe6e1;
+  --color-surface: #fbf2ee;
+  --color-line: #eaded7;
+  --color-line-strong: #d9cac2;
 
-  --color-coral: #ee5f3e;
-  --color-coral-hover: #d94b2b;
-  --color-coral-soft: #fce7dd;
-  --color-peach: #fce7dd;
-  --color-peach-blush: #fbd6c8;
-  --color-coral-glow: rgba(238, 95, 62, 0.16);
+  --color-coral: #f2583b;
+  --color-coral-hover: #dd482c;
+  --color-coral-soft: #fceae2;
+  --color-peach: #fceae2;
+  --color-peach-blush: #f9d8cb;
+  --color-coral-glow: rgba(242, 88, 59, 0.16);
 
-  --color-evergreen: #0a241e;
-  --color-evergreen-elevated: #12352d;
-  --color-evergreen-card: #0e2c25;
+  --color-evergreen: #06231f;
+  --color-evergreen-elevated: #0c312c;
+  --color-evergreen-card: #0a2b26;
   --color-evergreen-line: rgba(255, 255, 255, 0.12);
 
-  --color-ink: #0f1a17;
-  --color-muted-ink: #535e5a;
-  --color-muted-inverse: #b2c2bc;
+  --color-ink: #0a1d19;
+  --color-muted-ink: #5a6561;
+  --color-muted-inverse: #a9bbb6;
 
   /* Typography */
   --font-sans: var(--font-sans), "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
@@ -35,25 +35,28 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #ffffff;
-    color: #0f1a17;
+    background-color: #06231f;
+    color: #0a1d19;
   }
 
   body {
-    background-color: #ffffff;
-    color: #0f1a17;
+    background-color: #06231f;
+    color: #0a1d19;
     overflow-x: clip;
   }
 
   ::selection {
-    background-color: #ee5f3e;
+    background-color: #f2583b;
     color: #ffffff;
   }
 }
 
-/* Signature Elunora luminous coral-to-blush hero gradient */
+/* Signature Elunora sun-washed coral opening gradient seamlessly landing in #F2583B */
 .solene-hero-gradient {
-  background: linear-gradient(115deg, #ee5f3e 0%, #f47a5b 48%, #fbd6c8 100%);
+  background:
+    radial-gradient(62% 58% at 14% 4%, rgba(255, 224, 206, 0.92) 0%, rgba(246, 134, 102, 0.36) 44%, rgba(242, 88, 59, 0) 76%),
+    radial-gradient(54% 46% at 88% 8%, rgba(255, 240, 232, 0.72) 0%, rgba(250, 174, 146, 0.25) 42%, rgba(242, 88, 59, 0) 74%),
+    linear-gradient(180deg, #f68e6c 0%, #f36547 42%, #f2583b 100%);
 }
 
 /* Subtle architectural grid overlay for deep evergreen surfaces (CRM & Footer) */

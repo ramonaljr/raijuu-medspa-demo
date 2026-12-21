@@ -2,6 +2,10 @@ export const BASE_PATH = "/medspa-demo";
 
 export const MEDIA = {
   heroGlow: `${BASE_PATH}/media/hero-glow.jpg`,
+  case01: `${BASE_PATH}/media/case-01.jpg`,
+  case02: `${BASE_PATH}/media/case-02.jpg`,
+  case03: `${BASE_PATH}/media/case-03.jpg`,
+  case04: `${BASE_PATH}/media/case-04.jpg`,
   treatFacial: `${BASE_PATH}/media/treat-facial.jpg`,
   treatLaser: `${BASE_PATH}/media/treat-laser.jpg`,
   treatWellness: `${BASE_PATH}/media/treat-wellness.jpg`,
@@ -10,6 +14,157 @@ export const MEDIA = {
   practitioner2: `${BASE_PATH}/media/practitioner-2.jpg`,
   practitioner3: `${BASE_PATH}/media/practitioner-3.jpg`,
 } as const;
+
+export interface SkinJourneyCase {
+  id: string;
+  badge: string;
+  title: string;
+  summary: string;
+  image: string;
+  sessions: string;
+  timeline: string;
+  downtime: string;
+  clinicalGoal: string;
+  protocolSteps: string[];
+  funnelGoalValue: string;
+}
+
+export const SKIN_CASES: SkinJourneyCase[] = [
+  {
+    id: "case-01",
+    badge: "Case 01",
+    title: "Skin Texture",
+    summary: "View the treatment journey, plan and timeframe.",
+    image: MEDIA.case01,
+    sessions: "3 sessions · q4–6 weeks",
+    timeline: "6–12 weeks progressive refinement",
+    downtime: "24–48 hr light flush",
+    clinicalGoal:
+      "Refined pore architecture, softened surface irregularity, and even light bounce without harsh peeling or extended social downtime.",
+    protocolSteps: [
+      "VISIA 3D texture & pore baseline imaging",
+      "Controlled SkinPen collagen induction with peptides",
+      "Barrier-first ceramide recovery & LED calm pass",
+    ],
+    funnelGoalValue: "collagen",
+  },
+  {
+    id: "case-02",
+    badge: "Case 02",
+    title: "Tone & Clarity",
+    summary: "View the treatment journey, plan and timeframe.",
+    image: MEDIA.case02,
+    sessions: "2–3 sessions · q4 weeks",
+    timeline: "4–8 weeks luminous clarity",
+    downtime: "Minimal · mild warmth 2–4 hrs",
+    clinicalGoal:
+      "Quiet sun-induced pigment, diffuse redness, and dullness while preserving natural skin warmth and balanced undertones.",
+    protocolSteps: [
+      "Cross-polarized UV & melanin depth assessment",
+      "Fitzpatrick-safe BroadBand Light (BBL) calibration",
+      "Mineral SPF protection & brightening home edit",
+    ],
+    funnelGoalValue: "radiance",
+  },
+  {
+    id: "case-03",
+    badge: "Case 03",
+    title: "Facial Balance",
+    summary: "View the treatment journey, plan and timeframe.",
+    image: MEDIA.case03,
+    sessions: "1 initial visit + 14-day check",
+    timeline: "7–14 days soft settling",
+    downtime: "Zero social downtime",
+    clinicalGoal:
+      "Harmonise brow, eye, and lower-face proportions with conservative micro-dosing that moves naturally and looks quietly well-rested.",
+    protocolSteps: [
+      "Dynamic expression & symmetry photography",
+      "Tailored micro-unit placement & gentle support",
+      "Complimentary 14-day refinement follow-up",
+    ],
+    funnelGoalValue: "softening",
+  },
+  {
+    id: "case-04",
+    badge: "Case 04",
+    title: "Hydration & Glow",
+    summary: "View the treatment journey, plan and timeframe.",
+    image: MEDIA.case04,
+    sessions: "Monthly ritual · q4–5 weeks",
+    timeline: "Immediate dewy glass-skin finish",
+    downtime: "Zero downtime · event-ready",
+    clinicalGoal:
+      "Replenish transepidermal moisture, calm reactive skin barriers, and restore luminous glass-skin suppleness for everyday ease.",
+    protocolSteps: [
+      "Gentle vortex hydro-infusion & barrier triage",
+      "Sculpting lymphatic massage & botanical masque",
+      "Red LED cellular recovery & peptide seal",
+    ],
+    funnelGoalValue: "barrier",
+  },
+];
+
+export interface PricingRow {
+  id: string;
+  name: string;
+  category: string;
+  unit?: string;
+  standardPrice: number;
+  vipPrice: number;
+}
+
+export const POPULAR_PRICES: PricingRow[] = [
+  {
+    id: "wrinkle-relaxer",
+    name: "Wrinkle Relaxer",
+    category: "Injectables",
+    unit: "per unit",
+    standardPrice: 14,
+    vipPrice: 12,
+  },
+  {
+    id: "lip-filler",
+    name: "Lip Filler",
+    category: "Injectables",
+    standardPrice: 650,
+    vipPrice: 553,
+  },
+  {
+    id: "cheek-jaw-contour",
+    name: "Cheek & Jaw Contour",
+    category: "Injectables",
+    standardPrice: 750,
+    vipPrice: 638,
+  },
+  {
+    id: "tear-trough",
+    name: "Tear Trough",
+    category: "Injectables",
+    standardPrice: 700,
+    vipPrice: 595,
+  },
+  {
+    id: "skin-booster",
+    name: "Skin Booster",
+    category: "Skin & Collagen",
+    standardPrice: 450,
+    vipPrice: 383,
+  },
+  {
+    id: "masseter-slimming",
+    name: "Masseter Slimming",
+    category: "Injectables",
+    standardPrice: 450,
+    vipPrice: 383,
+  },
+];
+
+export const ABOUT_STATS = [
+  { value: 10, suffix: "+", label: "Years of combined practitioner experience" },
+  { value: 20, suffix: "", label: "Considered treatment options across five categories" },
+  { staticValue: "1:1", label: "Personalised consultations before every plan" },
+  { value: 100, suffix: "%", label: "A consultation-first approach at every visit" },
+] as const;
 
 export const BRAND = {
   name: "Solene Aesthetics",
