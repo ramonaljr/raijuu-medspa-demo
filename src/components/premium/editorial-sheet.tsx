@@ -42,6 +42,19 @@ const ASSURANCE_ITEMS = [
   { icon: Heart, label: "Aftercare follow-up" },
 ] as const;
 
+const MOSAIC = {
+  hidden: {},
+  shown: { transition: { staggerChildren: 0.055 } },
+};
+const TILE = {
+  hidden: { opacity: 0, scale: 0.86 },
+  shown: {
+    opacity: 1,
+    scale: 1,
+    transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] as const },
+  },
+};
+
 export function EditorialSheet() {
   const reducedMotion = useSafeReducedMotion();
   const mosaicRef = useRef<HTMLDivElement | null>(null);
@@ -78,7 +91,7 @@ export function EditorialSheet() {
             aria-labelledby="team-heading"
             className="scroll-mt-24 text-center"
           >
-            <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-coral sm:text-[11px]">
+            <p className="font-mono text-[12px] font-semibold uppercase tracking-[0.16em] text-coral sm:text-[12px]">
               Meet Your Practitioners
             </p>
             <h2
@@ -100,12 +113,17 @@ export function EditorialSheet() {
               ref={mosaicRef}
               className="relative mx-auto mt-11 max-w-[680px]"
             >
-              <div className="grid grid-cols-3 gap-2.5 sm:grid-cols-5 sm:gap-3">
+              <motion.div
+                variants={MOSAIC}
+                initial="hidden"
+                whileInView="shown"
+                viewport={{ once: true, amount: 0.3 }}
+                className="grid grid-cols-3 gap-2.5 sm:grid-cols-5 sm:gap-3">
                 {/* ROW 1 */}
-                <div className="hidden aspect-square rounded-[18px] bg-surface sm:block" aria-hidden="true" />
-                <div className="aspect-square rounded-[18px] bg-surface" aria-hidden="true" />
+                <motion.div variants={TILE} className="hidden aspect-square rounded-[18px] bg-surface sm:block" aria-hidden="true" />
+                <motion.div variants={TILE} className="aspect-square rounded-[18px] bg-surface" aria-hidden="true" />
                 {/* Top Center: Dr. Claire Bennett */}
-                <div className="relative aspect-square">
+                <motion.div variants={TILE} className="relative aspect-square">
                   <button
                     type="button"
                     onClick={() => setShowTeamBios((prev) => !prev)}
@@ -126,16 +144,16 @@ export function EditorialSheet() {
                         ? undefined
                         : { x: topPillX, y: topPillY }
                     }
-                    className="pointer-events-none absolute right-[calc(100%-10px)] top-1/2 z-20 hidden -translate-y-1/2 whitespace-nowrap rounded-full bg-evergreen px-3.5 py-1.5 text-[11px] font-medium text-pure shadow-[0_12px_28px_-10px_rgba(6,35,31,0.5)] sm:inline-flex"
+                    className="pointer-events-none absolute right-[calc(100%-10px)] top-1/2 z-20 hidden -translate-y-1/2 whitespace-nowrap rounded-full bg-evergreen px-3.5 py-1.5 text-[12px] font-medium text-pure shadow-[0_12px_28px_-10px_rgba(6,35,31,0.5)] sm:inline-flex"
                   >
                     Medical Director
                   </motion.span>
-                </div>
-                <div className="aspect-square rounded-[18px] bg-surface" aria-hidden="true" />
-                <div className="hidden aspect-square rounded-[18px] bg-surface sm:block" aria-hidden="true" />
+                </motion.div>
+                <motion.div variants={TILE} className="aspect-square rounded-[18px] bg-surface" aria-hidden="true" />
+                <motion.div variants={TILE} className="hidden aspect-square rounded-[18px] bg-surface sm:block" aria-hidden="true" />
 
                 {/* ROW 2 */}
-                <div className="hidden aspect-square rounded-[18px] bg-surface sm:block" aria-hidden="true" />
+                <motion.div variants={TILE} className="hidden aspect-square rounded-[18px] bg-surface sm:block" aria-hidden="true" />
                 {/* Middle Left: Maya Laurent */}
                 <button
                   type="button"
@@ -151,13 +169,13 @@ export function EditorialSheet() {
                   />
                 </button>
                 {/* Center: Deep Evergreen #06231F Coral Blossom Tile */}
-                <div className="flex aspect-square items-center justify-center rounded-[18px] bg-evergreen shadow-[0_18px_40px_-18px_rgba(6,35,31,0.55)]">
+                <motion.div variants={TILE} className="flex aspect-square items-center justify-center rounded-[18px] bg-evergreen shadow-[0_18px_40px_-18px_rgba(6,35,31,0.55)]">
                   <BlossomMark
                     className="h-11 w-11 sm:h-13 sm:w-13"
                     petalColor="#F2583B"
                     coreColor="#FCEAE2"
                   />
-                </div>
+                </motion.div>
                 {/* Middle Right: Clinical suite / aesthetic practitioner */}
                 <button
                   type="button"
@@ -172,13 +190,13 @@ export function EditorialSheet() {
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.05]"
                   />
                 </button>
-                <div className="hidden aspect-square rounded-[18px] bg-surface sm:block" aria-hidden="true" />
+                <motion.div variants={TILE} className="hidden aspect-square rounded-[18px] bg-surface sm:block" aria-hidden="true" />
 
                 {/* ROW 3 */}
-                <div className="hidden aspect-square rounded-[18px] bg-surface sm:block" aria-hidden="true" />
-                <div className="aspect-square rounded-[18px] bg-surface" aria-hidden="true" />
+                <motion.div variants={TILE} className="hidden aspect-square rounded-[18px] bg-surface sm:block" aria-hidden="true" />
+                <motion.div variants={TILE} className="aspect-square rounded-[18px] bg-surface" aria-hidden="true" />
                 {/* Bottom Center: Elena Chen */}
-                <div className="relative aspect-square">
+                <motion.div variants={TILE} className="relative aspect-square">
                   <button
                     type="button"
                     onClick={() => setShowTeamBios((prev) => !prev)}
@@ -199,21 +217,21 @@ export function EditorialSheet() {
                         ? undefined
                         : { x: botPillX, y: botPillY }
                     }
-                    className="pointer-events-none absolute left-[calc(100%-10px)] top-1/2 z-20 hidden -translate-y-1/2 whitespace-nowrap rounded-full bg-evergreen px-3.5 py-1.5 text-[11px] font-medium text-pure shadow-[0_12px_28px_-10px_rgba(6,35,31,0.5)] sm:inline-flex"
+                    className="pointer-events-none absolute left-[calc(100%-10px)] top-1/2 z-20 hidden -translate-y-1/2 whitespace-nowrap rounded-full bg-evergreen px-3.5 py-1.5 text-[12px] font-medium text-pure shadow-[0_12px_28px_-10px_rgba(6,35,31,0.5)] sm:inline-flex"
                   >
                     Lead Aesthetician
                   </motion.span>
-                </div>
-                <div className="aspect-square rounded-[18px] bg-surface" aria-hidden="true" />
-                <div className="hidden aspect-square rounded-[18px] bg-surface sm:block" aria-hidden="true" />
-              </div>
+                </motion.div>
+                <motion.div variants={TILE} className="aspect-square rounded-[18px] bg-surface" aria-hidden="true" />
+                <motion.div variants={TILE} className="hidden aspect-square rounded-[18px] bg-surface sm:block" aria-hidden="true" />
+              </motion.div>
 
               {/* Mobile role chips */}
               <div className="mt-4 flex justify-center gap-2 sm:hidden">
-                <span className="rounded-full bg-evergreen px-3 py-1 text-[11px] font-medium text-pure">
+                <span className="rounded-full bg-evergreen px-3 py-1 text-[12px] font-medium text-pure">
                   Medical Director
                 </span>
-                <span className="rounded-full bg-evergreen px-3 py-1 text-[11px] font-medium text-pure">
+                <span className="rounded-full bg-evergreen px-3 py-1 text-[12px] font-medium text-pure">
                   Lead Aesthetician
                 </span>
               </div>
@@ -255,7 +273,7 @@ export function EditorialSheet() {
                             <h3 className="text-[14.5px] font-semibold text-ink">
                               {p.name}
                             </h3>
-                            <p className="text-[11px] font-medium text-coral">
+                            <p className="text-[12px] font-medium text-coral">
                               {p.credentials} · {p.location}
                             </p>
                           </div>
@@ -263,7 +281,7 @@ export function EditorialSheet() {
                         <p className="mt-3 text-[12.5px] leading-[1.55] text-muted-ink">
                           {p.bio}
                         </p>
-                        <p className="mt-2.5 font-mono text-[10px] text-ink/60">
+                        <p className="mt-2.5 font-mono text-[12px] text-ink/60">
                           {p.education}
                         </p>
                       </article>
@@ -285,7 +303,7 @@ export function EditorialSheet() {
             <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
               {/* Left Sticky Column */}
               <div className="lg:col-span-5 lg:sticky lg:top-28">
-                <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-coral sm:text-[11px]">
+                <p className="font-mono text-[12px] font-semibold uppercase tracking-[0.16em] text-coral sm:text-[12px]">
                   Clear From The Start
                 </p>
                 <h2
@@ -317,7 +335,7 @@ export function EditorialSheet() {
               <div className="lg:col-span-7">
                 <div className="rounded-[22px] border border-[#F0DDD4] bg-surface p-6 sm:p-8">
                   <div className="flex flex-col gap-3 border-b border-line pb-5 sm:flex-row sm:items-center sm:justify-between">
-                    <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-coral">
+                    <p className="font-mono text-[12px] font-semibold uppercase tracking-[0.14em] text-coral">
                       Popular Starting Prices
                     </p>
 
@@ -338,7 +356,7 @@ export function EditorialSheet() {
                             type="button"
                             onClick={() => setIsVipPricing(opt.id)}
                             aria-pressed={active}
-                            className={`relative rounded-full px-3 py-1 text-[11px] font-semibold transition-colors ${
+                            className={`relative rounded-full px-3 py-1 text-[12px] font-semibold transition-colors ${
                               active ? "text-pure" : "text-muted-ink hover:text-ink"
                             }`}
                           >
@@ -368,13 +386,17 @@ export function EditorialSheet() {
                       return (
                         <li
                           key={item.id}
-                          className="flex items-center justify-between gap-4 py-4"
+                          className="group relative isolate flex items-center justify-between gap-4 py-4"
                         >
+                          <span
+                            aria-hidden="true"
+                            className="absolute -inset-x-3 inset-y-0 -z-10 origin-left scale-x-0 rounded-[12px] bg-coral transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100 motion-reduce:transition-none"
+                          />
                           <div>
                             <p className="text-[13.5px] font-semibold text-ink sm:text-[14px]">
                               {item.name}
                             </p>
-                            <p className="mt-0.5 text-[11px] text-muted-ink">
+                            <p className="mt-0.5 text-[12px] text-muted-ink transition-colors group-hover:text-ink">
                               {item.category}
                             </p>
                           </div>
@@ -396,7 +418,9 @@ export function EditorialSheet() {
                                 }
                                 transition={{ duration: 0.16 }}
                                 className={`inline-block text-[13.5px] font-semibold tabular-nums ${
-                                  isVipPricing ? "text-coral" : "text-ink"
+                                  isVipPricing
+                                    ? "text-coral group-hover:text-ink"
+                                    : "text-ink"
                                 }`}
                               >
                                 From ${amount}
@@ -409,7 +433,7 @@ export function EditorialSheet() {
                     })}
                   </ul>
 
-                  <p className="mt-2 border-t border-line pt-4 text-[11px] text-muted-ink">
+                  <p className="mt-2 border-t border-line pt-4 text-[12px] text-muted-ink">
                     {isVipPricing
                       ? "VIP Glow Member rate reflects 15% preferred member savings. Final pricing is always confirmed after assessment."
                       : "Final pricing is always confirmed after assessment and before treatment."}
@@ -448,7 +472,7 @@ export function EditorialSheet() {
             className="scroll-mt-24"
           >
             <div className="text-center">
-              <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-coral sm:text-[11px]">
+              <p className="font-mono text-[12px] font-semibold uppercase tracking-[0.16em] text-coral sm:text-[12px]">
                 Kind Words
               </p>
               <h2
@@ -481,7 +505,7 @@ export function EditorialSheet() {
                     <p className="text-[12.5px] font-semibold text-ink">
                       {review.name}
                     </p>
-                    <p className="mt-0.5 text-[11px] text-muted-ink">
+                    <p className="mt-0.5 text-[12px] text-muted-ink">
                       {review.treatment}
                     </p>
                   </div>
@@ -500,7 +524,7 @@ export function EditorialSheet() {
           >
             <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
               <div className="lg:col-span-5">
-                <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-coral sm:text-[11px]">
+                <p className="font-mono text-[12px] font-semibold uppercase tracking-[0.16em] text-coral sm:text-[12px]">
                   Good To Know
                 </p>
                 <h2
@@ -613,7 +637,7 @@ export function EditorialSheet() {
           >
             <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
               <div className="lg:col-span-5">
-                <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-coral sm:text-[11px]">
+                <p className="font-mono text-[12px] font-semibold uppercase tracking-[0.16em] text-coral sm:text-[12px]">
                   Come By Solene
                 </p>
                 <h2
@@ -685,13 +709,13 @@ export function EditorialSheet() {
                     <span className="inline-flex h-8 w-8 items-center justify-center rounded-[9px] bg-coral text-pure shadow-sm">
                       <Icon className="h-4 w-4" aria-hidden="true" />
                     </span>
-                    <p className="mt-4 font-mono text-[9.5px] font-semibold uppercase tracking-[0.14em] text-coral">
+                    <p className="mt-4 font-mono text-[12px] font-semibold uppercase tracking-[0.14em] text-coral">
                       {card.label}
                     </p>
                     <p className="mt-1 text-[12px] font-semibold leading-snug tracking-[-0.015em] text-ink">
                       {card.value}
                     </p>
-                    <p className="mt-1 text-[11px] leading-snug text-muted-ink">
+                    <p className="mt-1 text-[12px] leading-snug text-muted-ink">
                       {card.sub}
                     </p>
                   </div>

@@ -80,7 +80,7 @@ function ElunoraTreatmentCard({
           loading="lazy"
           className="h-full w-full object-cover object-[50%_26%] transition-transform duration-700 group-hover:scale-[1.04]"
         />
-        <span className="absolute left-3 top-3 inline-flex h-6 min-w-6 items-center justify-center rounded-full bg-pure/92 px-2 font-mono text-[10px] font-semibold text-ink shadow-sm backdrop-blur-sm">
+        <span className="absolute left-3 top-3 inline-flex h-6 min-w-6 items-center justify-center rounded-full bg-pure/92 px-2 font-mono text-[12px] font-semibold text-ink shadow-sm backdrop-blur-sm">
           {treatment.number}
         </span>
       </div>
@@ -134,7 +134,7 @@ export function TreatmentsCoral() {
       <div className="mx-auto max-w-[1160px] px-5 sm:px-8 lg:px-10">
         {/* Centered Header */}
         <div className="mx-auto max-w-2xl text-center">
-          <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-pure/82 sm:text-[11px]">
+          <p className="font-mono text-[12px] font-semibold uppercase tracking-[0.16em] text-pure/82 sm:text-[12px]">
             The Treatment Menu
           </p>
           <h2
@@ -234,7 +234,7 @@ export function TreatmentsCoral() {
                   <X className="h-4.5 w-4.5" aria-hidden="true" />
                 </button>
                 <div className="absolute bottom-5 left-6 right-6 text-pure">
-                  <span className="inline-flex items-center rounded-full bg-coral px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-pure">
+                  <span className="inline-flex items-center rounded-full bg-coral px-3 py-1 font-mono text-[12px] font-semibold uppercase tracking-[0.14em] text-pure">
                     {activeTreatment.number} · {activeTreatment.category}
                   </span>
                   <h3
@@ -249,7 +249,7 @@ export function TreatmentsCoral() {
               <div className="p-6 sm:p-8">
                 <div className="grid grid-cols-3 gap-3 rounded-[18px] border border-line bg-surface p-4">
                   <div>
-                    <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted-ink">
+                    <p className="font-mono text-[12px] uppercase tracking-[0.12em] text-muted-ink">
                       Duration
                     </p>
                     <p className="mt-1 text-sm font-semibold text-evergreen">
@@ -257,7 +257,7 @@ export function TreatmentsCoral() {
                     </p>
                   </div>
                   <div>
-                    <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted-ink">
+                    <p className="font-mono text-[12px] uppercase tracking-[0.12em] text-muted-ink">
                       Investment
                     </p>
                     <p className="mt-1 text-sm font-semibold text-evergreen">
@@ -265,7 +265,7 @@ export function TreatmentsCoral() {
                     </p>
                   </div>
                   <div>
-                    <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted-ink">
+                    <p className="font-mono text-[12px] uppercase tracking-[0.12em] text-muted-ink">
                       Recovery
                     </p>
                     <p className="mt-1 text-sm font-semibold text-evergreen">
@@ -275,7 +275,7 @@ export function TreatmentsCoral() {
                 </div>
 
                 <div className="mt-6">
-                  <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-coral">
+                  <p className="font-mono text-[12px] font-semibold uppercase tracking-[0.14em] text-coral">
                     Included Clinical Protocol
                   </p>
                   <ul className="mt-3 grid gap-2 sm:grid-cols-2">

@@ -91,20 +91,20 @@ export function HeroGlow() {
                 initial={reducedMotion ? false : { opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-                className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-ink/70 sm:text-[11px]"
+                className="font-mono text-[12px] font-semibold uppercase tracking-[0.16em] text-ink/70 sm:text-[12px]"
               >
                 Personalised Aesthetics · Thoughtful Skincare
               </motion.p>
 
               <motion.h1
-                initial={reducedMotion ? false : { opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
+                initial={reducedMotion ? false : { opacity: 0 }}
+                animate={{ opacity: 1 }}
                 transition={{
-                  duration: 0.6,
+                  duration: 1.1,
                   delay: 0.05,
-                  ease: [0.22, 1, 0.36, 1],
+                  ease: "easeOut",
                 }}
-                className="mt-4 text-[2.65rem] font-medium leading-[1.06] tracking-[-0.035em] text-ink sm:text-[3.5rem] lg:text-[3.75rem]"
+                className="mt-4 text-[2.65rem] font-medium leading-[1.06] tracking-[-0.035em] text-ink sm:text-[3.6rem] xl:text-[4.5rem]"
               >
                 Feel like yourself.
                 <br />
@@ -222,13 +222,13 @@ export function HeroGlow() {
                   style={reducedMotion ? undefined : { y: bottomPillY }}
                   className="absolute -bottom-3 right-2 z-20 max-w-[220px] rounded-[18px] border border-white/80 bg-pure/88 p-3.5 shadow-[0_18px_40px_-16px_rgba(6,35,31,0.3)] backdrop-blur-md sm:-right-3 sm:bottom-5 sm:p-4"
                 >
-                  <p className="text-[11px] font-medium text-coral">
+                  <p className="text-[12px] font-medium text-coral">
                     Your first visit
                   </p>
                   <p className="mt-0.5 text-[14px] font-semibold tracking-[-0.015em] text-ink">
                     1:1 consultation
                   </p>
-                  <p className="mt-1 text-[11px] leading-snug text-ink/68">
+                  <p className="mt-1 text-[12px] leading-snug text-ink/68">
                     Complimentary, unhurried and with no obligation.
                   </p>
                 </motion.div>
@@ -267,7 +267,7 @@ export function HeroGlow() {
         <div className="mx-auto max-w-[1160px] px-5 sm:px-8 lg:px-10">
           <div className="grid items-start gap-8 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-6">
-              <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-pure/80 sm:text-[11px]">
+              <p className="font-mono text-[12px] font-semibold uppercase tracking-[0.16em] text-pure/80 sm:text-[12px]">
                 Welcome to Solene
               </p>
               <h2

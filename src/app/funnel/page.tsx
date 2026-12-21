@@ -8,9 +8,9 @@ import { FunnelWorkspace } from "@/components/funnel/funnel-workspace";
 import { BRAND } from "@/lib/solene-data";
 
 export const metadata: Metadata = {
-  title: "1:1 Skin Consult Funnel & MedSpa GHL CRM | Solene Aesthetics",
+  title: "1:1 Skin Consult Funnel & MedSpa CRM | Solene Aesthetics",
   description:
-    "Interactive 4-step skin consultation qualifier funnel live-synced with a MedSpa GoHighLevel CRM command center, AI SMS follow-up, and 5-node automation trace.",
+    "Interactive 4-step skin consultation qualifier funnel live-synced with a MedSpa CRM, AI SMS follow-up, and 5-node automation trace.",
   robots: { index: false, follow: false },
 };
 
@@ -48,8 +48,8 @@ export default function FunnelPage() {
 
           <div className="hidden items-center gap-2 rounded-full border border-coral/35 bg-coral/15 px-3.5 py-1.5 md:inline-flex">
             <Sparkles className="h-3.5 w-3.5 text-peach" aria-hidden="true" />
-            <span className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-peach">
-              Funnel + MedSpa GHL CRM Demo
+            <span className="font-mono text-[12px] font-medium uppercase tracking-[0.14em] text-peach">
+              Funnel + MedSpa CRM Demo
             </span>
           </div>
 

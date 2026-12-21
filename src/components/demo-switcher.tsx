@@ -22,7 +22,7 @@ export function DemoSwitcher() {
         aria-label="Demo variant switcher"
         className="pointer-events-auto flex max-w-full items-center gap-1.5 rounded-full border border-white/15 bg-evergreen/95 p-1.5 text-pure shadow-[0_22px_54px_-16px_rgba(10,36,30,0.68)] backdrop-blur-md"
       >
-        <span className="hidden items-center gap-1.5 pl-2.5 pr-1 font-mono text-[10px] uppercase tracking-[0.16em] text-muted-inverse md:inline-flex">
+        <span className="hidden items-center gap-1.5 pl-2.5 pr-1 font-mono text-[12px] uppercase tracking-[0.16em] text-muted-inverse md:inline-flex">
           <span
             className="h-1.5 w-1.5 rounded-full bg-coral"
             aria-hidden="true"

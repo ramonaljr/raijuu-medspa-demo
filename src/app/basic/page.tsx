@@ -57,7 +57,7 @@ export default function BasicMedspaPage() {
         <section className="mx-auto max-w-7xl px-5 pb-16 pt-10 sm:px-8 sm:pt-14">
           <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-6">
-              <span className="inline-flex items-center gap-2 rounded-full border border-line bg-peach/55 px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-evergreen">
+              <span className="inline-flex items-center gap-2 rounded-full border border-line bg-peach/55 px-3.5 py-1.5 font-mono text-[12px] uppercase tracking-[0.14em] text-evergreen">
                 <span
                   className="h-2 w-2 rounded-full bg-coral"
                   aria-hidden="true"
@@ -126,7 +126,7 @@ export default function BasicMedspaPage() {
         >
           <div className="mx-auto max-w-7xl px-5 sm:px-8">
             <div className="max-w-xl">
-              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-coral">
+              <p className="font-mono text-[12px] uppercase tracking-[0.16em] text-coral">
                 Signature Treatments
               </p>
               <h2 className="mt-2 text-3xl font-semibold tracking-[-0.025em] text-evergreen sm:text-4xl">
@@ -146,7 +146,7 @@ export default function BasicMedspaPage() {
                       alt={item.title}
                       className="h-full w-full object-cover object-top"
                     />
-                    <span className="absolute left-4 top-4 rounded-full bg-pure/95 px-3 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-evergreen">
+                    <span className="absolute left-4 top-4 rounded-full bg-pure/95 px-3 py-1 font-mono text-[12px] font-medium uppercase tracking-[0.14em] text-evergreen">
                       {item.number} · {item.category}
                     </span>
                   </div>
@@ -176,7 +176,7 @@ export default function BasicMedspaPage() {
         <section id="ritual" className="py-16 sm:py-20">
           <div className="mx-auto max-w-7xl px-5 sm:px-8">
             <div className="max-w-xl">
-              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-coral">
+              <p className="font-mono text-[12px] uppercase tracking-[0.16em] text-coral">
                 The Solene Ritual
               </p>
               <h2 className="mt-2 text-3xl font-semibold tracking-[-0.025em] text-evergreen sm:text-4xl">
@@ -199,7 +199,7 @@ export default function BasicMedspaPage() {
                   <p className="mt-2 text-sm leading-relaxed text-muted-ink">
                     {step.description}
                   </p>
-                  <p className="mt-4 font-mono text-[11px] text-evergreen/75">
+                  <p className="mt-4 font-mono text-[12px] text-evergreen/75">
                     {step.duration} · {step.comfortHighlight}
                   </p>
                 </div>
@@ -216,7 +216,7 @@ export default function BasicMedspaPage() {
           <div className="mx-auto max-w-7xl px-5 sm:px-8">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
-                <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-coral">
+                <p className="font-mono text-[12px] uppercase tracking-[0.16em] text-coral">
                   Guest Reviews
                 </p>
                 <h2 className="mt-2 text-3xl font-semibold tracking-[-0.025em] text-evergreen sm:text-4xl">
@@ -265,7 +265,7 @@ export default function BasicMedspaPage() {
                       <p className="text-sm font-semibold text-evergreen">
                         {review.name}
                       </p>
-                      <p className="font-mono text-[11px] text-muted-ink">
+                      <p className="font-mono text-[12px] text-muted-ink">
                         {review.treatment}
                       </p>
                     </div>
@@ -280,7 +280,7 @@ export default function BasicMedspaPage() {
         <section id="consult" className="py-16 sm:py-24">
           <div className="mx-auto grid max-w-7xl gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:items-start">
             <div className="lg:col-span-5">
-              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-coral">
+              <p className="font-mono text-[12px] uppercase tracking-[0.16em] text-coral">
                 Book a Consultation
               </p>
               <h2 className="mt-2 text-3xl font-semibold tracking-[-0.025em] text-evergreen sm:text-4xl">

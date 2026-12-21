@@ -85,7 +85,7 @@ export function ExperienceResults() {
             <div className="mx-auto grid max-w-[1060px] items-center gap-12 lg:grid-cols-12 lg:gap-14">
               {/* Left: 4 Gentle Ritual Rows */}
               <div className="lg:col-span-6">
-                <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-coral sm:text-[11px]">
+                <p className="font-mono text-[12px] font-semibold uppercase tracking-[0.16em] text-coral sm:text-[12px]">
                   The Solene Experience
                 </p>
                 <h2
@@ -146,7 +146,7 @@ export function ExperienceResults() {
                     style={reducedMotion ? undefined : { y: cardFloatY }}
                     className="relative z-10 -mt-12 mx-4 rounded-[18px] border border-white/80 bg-pure/92 p-4 shadow-[0_20px_48px_-18px_rgba(6,35,31,0.28)] backdrop-blur-md sm:absolute sm:bottom-5 sm:left-5 sm:right-auto sm:mx-0 sm:mt-0 sm:w-[270px] sm:p-5"
                   >
-                    <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-coral">
+                    <p className="font-mono text-[12px] font-semibold uppercase tracking-[0.14em] text-coral">
                       Every visit includes
                     </p>
                     <ul className="mt-3 space-y-2">
@@ -185,7 +185,7 @@ export function ExperienceResults() {
           {/* Top Split Header */}
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <div className="max-w-xl">
-              <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-coral sm:text-[11px]">
+              <p className="font-mono text-[12px] font-semibold uppercase tracking-[0.16em] text-coral sm:text-[12px]">
                 Real People. Personal Journeys.
               </p>
               <h2
@@ -245,7 +245,7 @@ export function ExperienceResults() {
                       loading="lazy"
                       className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
                     />
-                    <span className="absolute left-3 top-3 inline-flex items-center rounded-full bg-pure/92 px-2.5 py-1 text-[10px] font-semibold text-ink shadow-sm backdrop-blur-sm">
+                    <span className="absolute left-3 top-3 inline-flex items-center rounded-full bg-pure/92 px-2.5 py-1 text-[12px] font-semibold text-ink shadow-sm backdrop-blur-sm">
                       {item.badge}
                     </span>
                   </div>
@@ -285,7 +285,7 @@ export function ExperienceResults() {
                 <div className="mt-8 rounded-[24px] border border-white/12 bg-evergreen-elevated p-6 sm:p-8">
                   <div className="flex flex-wrap items-start justify-between gap-4 border-b border-white/10 pb-5">
                     <div>
-                      <span className="inline-flex items-center gap-1.5 rounded-full bg-coral/20 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-peach">
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-coral/20 px-3 py-1 font-mono text-[12px] font-semibold uppercase tracking-[0.14em] text-peach">
                         <Sparkles className="h-3 w-3 text-coral" aria-hidden="true" />
                         {selectedCase.badge} · Clinical Protocol Breakdown
                       </span>
@@ -306,7 +306,7 @@ export function ExperienceResults() {
 
                   <div className="mt-6 grid gap-6 lg:grid-cols-12">
                     <div className="lg:col-span-5">
-                      <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-coral">
+                      <p className="font-mono text-[12px] font-semibold uppercase tracking-[0.14em] text-coral">
                         Clinical Goal
                       </p>
                       <p className="mt-2 text-[14px] leading-[1.65] text-pure/88">
@@ -315,7 +315,7 @@ export function ExperienceResults() {
 
                       <div className="mt-5 grid grid-cols-2 gap-3">
                         <div className="rounded-[14px] border border-white/10 bg-evergreen-card p-3.5">
-                          <p className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-muted-inverse">
+                          <p className="inline-flex items-center gap-1.5 font-mono text-[12px] uppercase tracking-[0.12em] text-muted-inverse">
                             <CalendarClock className="h-3 w-3 text-coral" aria-hidden="true" />
                             Sessions
                           </p>
@@ -324,7 +324,7 @@ export function ExperienceResults() {
                           </p>
                         </div>
                         <div className="rounded-[14px] border border-white/10 bg-evergreen-card p-3.5">
-                          <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted-inverse">
+                          <p className="font-mono text-[12px] uppercase tracking-[0.12em] text-muted-inverse">
                             Gentle Timeline
                           </p>
                           <p className="mt-1 text-[13px] font-medium text-pure">
@@ -336,7 +336,7 @@ export function ExperienceResults() {
 
                     <div className="flex flex-col justify-between lg:col-span-7 lg:pl-4">
                       <div>
-                        <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-coral">
+                        <p className="font-mono text-[12px] font-semibold uppercase tracking-[0.14em] text-coral">
                           Step-by-Step Care Plan
                         </p>
                         <ul className="mt-3 space-y-2.5">
@@ -374,7 +374,7 @@ export function ExperienceResults() {
             )}
           </AnimatePresence>
 
-          <p className="mt-10 text-center text-[11px] text-muted-inverse/80">
+          <p className="mt-10 text-center text-[12px] text-muted-inverse/80">
             Images and journeys are illustrative concept showcases. Results vary
             by individual, treatment, health history and aftercare.
           </p>

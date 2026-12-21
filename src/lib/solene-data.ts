@@ -172,7 +172,7 @@ export const BRAND = {
   tagline: "Natural Aesthetics. Effortlessly Refined.",
   subtitle: "Medical Aesthetics & Skin Studio",
   description:
-    "Refined medical aesthetics, regenerative skin health, and calm clinical rituals in Scottsdale & Austin — measured artistry, transparent plans, and results that look effortlessly rested.",
+    "Refined medical aesthetics, regenerative skin health, and calm clinical rituals in Scottsdale & Austin, measured artistry, transparent plans, and results that look effortlessly rested.",
   city: "Scottsdale & Austin",
   address: "7140 E. Camelback Rd, Suite 180, Scottsdale, AZ 85251",
   secondaryAddress: "1408 S. Congress Ave, Suite 220, Austin, TX 78704",
@@ -235,7 +235,7 @@ export const MEDSPA_TREATMENTS: MedspaTreatment[] = [
     startingPrice: 380,
     startingPriceLabel: "From $380",
     description:
-      "Conservative micro-dosing for forehead lines, brow lift harmony, crow's feet, and masseter tension—mapped to your unique facial dynamics.",
+      "Conservative micro-dosing for forehead lines, brow lift harmony, crow's feet, and masseter tension, mapped to your unique facial dynamics.",
     image: MEDIA.heroGlow,
     funnelGoalValue: "softening",
     downtime: "Zero downtime",
@@ -273,7 +273,7 @@ export const MEDSPA_TREATMENTS: MedspaTreatment[] = [
       "Progressive 12-week luminosity curve",
     ],
     guideParagraphs: [
-      "True radiance comes from resilient collagen architecture—not surface volume alone. Our Skin & Collagen Boosters gently stimulate your body's native fibroblast network to restore bounce, refine pores, and soften fine crepey texture around the midface, neck, and décolleté.",
+      "True radiance comes from resilient collagen architecture, not surface volume alone. Our Skin & Collagen Boosters gently stimulate your body's native fibroblast network to restore bounce, refine pores, and soften fine crepey texture around the midface, neck, and décolleté.",
       "Depending on your VISIA 3D skin profile, we pair controlled SkinPen microneedling with topical peptide cocktails or gradual biostimulatory micro-threads and fillers. Numbed comfortably with medical-grade cream, the ritual feels calm and restorative.",
       "Most guests commit to a serene series of two to three sessions spaced six weeks apart, watching tone and elasticity deepen month after month with minimal social downtime.",
     ],
@@ -302,7 +302,7 @@ export const MEDSPA_TREATMENTS: MedspaTreatment[] = [
     guideParagraphs: [
       "Arizona and Texas sunlight takes a quiet toll on even the most disciplined SPF routine. Our Laser & Light Therapy suite uses calibrated wavelengths of BroadBand Light and gentle fractional energy to shatter sun spots, calm diffuse redness, and brighten dull undertones.",
       "Every laser session starts with a baseline moisture and melanin scan so energy pulses match your exact skin tone safely. Integrated sapphire cooling keeps each glide remarkably comfortable without harsh heat spikes.",
-      "Over the week following treatment, stubborn pigment rises subtly like fine coffee grounds and brushes away cleanly—revealing luminous, even-toned skin ready for tinted mineral SPF alone.",
+      "Over the week following treatment, stubborn pigment rises subtly like fine coffee grounds and brushes away cleanly, revealing luminous, even-toned skin ready for tinted mineral SPF alone.",
     ],
   },
   {
@@ -329,7 +329,7 @@ export const MEDSPA_TREATMENTS: MedspaTreatment[] = [
     guideParagraphs: [
       "Forget generic one-size-fits-all spa facials. Every Solene Signature Clinical Facial is formulated chairside immediately after inspecting your hydration barrier, congestion zones, and seasonal sensitivity.",
       "We pair gentle vortex exfoliation and pain-free extractions with calming terracotta mineral masks, cool cryo-globe lymphatic sculpting, and 15 minutes beneath therapeutic red LED light to quiet inflammation and flood the dermis with peptides.",
-      "Guests leave with immediately dewy, glass-smooth luminosity—making this our most-booked pre-event ritual and the anchor monthly treatment inside our VIP Glow Membership.",
+      "Guests leave with immediately dewy, glass-smooth luminosity, making this our most-booked pre-event ritual and the anchor monthly treatment inside our VIP Glow Membership.",
     ],
   },
   {
@@ -354,7 +354,7 @@ export const MEDSPA_TREATMENTS: MedspaTreatment[] = [
       "Quiet sunlit recovery sanctuary & herbal tea",
     ],
     guideParagraphs: [
-      "Chronic stress and disrupted sleep register directly on your skin barrier—driving cortisol flushing, dullness, and slower cellular repair. Our Cellular Wellness Rituals bridge calm tactile bodywork with evidence-backed longevity medicine.",
+      "Chronic stress and disrupted sleep register directly on your skin barrier, driving cortisol flushing, dullness, and slower cellular repair. Our Cellular Wellness Rituals bridge calm tactile bodywork with evidence-backed longevity medicine.",
       "Begin in our acoustic-quiet sanctuary with warm basalt stone placement along the spine and shoulders to downshift the nervous system, followed by gentle lymphatic drainage and targeted antioxidant hydration protocols.",
       "Whether booked solo as a monthly nervous-system reset or layered right before a bridal or travel season, guests exit deeply grounded with visibly calmer, brighter skin.",
     ],
@@ -454,7 +454,7 @@ export const PROTOCOL_GOALS: ProtocolGoal[] = [
     beforeFilter: "contrast(0.94) brightness(0.9) saturate(0.86) sepia(0.2)",
     afterFilter: "brightness(1.07) contrast(1.05) saturate(1.05)",
     outcomeNotes:
-      "Illustrative preview reflecting conservative micro-unit placement—expression stays warm, authentic, and never frozen.",
+      "Illustrative preview reflecting conservative micro-unit placement, expression stays warm, authentic, and never frozen.",
     protocolSteps: [
       "Dynamic brow & symmetry muscle study",
       "Micro-unit placement with ultra-fine needle",
@@ -583,7 +583,7 @@ export const RITUAL_STEPS: RitualStep[] = [
     duration: "20 min",
     comfortHighlight: "Honest pacing · written transparent pricing",
     description:
-      "Sit unhurriedly with your MD, NP, or Lead Specialist to discuss your timeline, comfort preferences, and realistic outcomes—never aggressive upsells.",
+      "Sit unhurriedly with your MD, NP, or Lead Specialist to discuss your timeline, comfort preferences, and realistic outcomes, never aggressive upsells.",
     details: [
       "Event timeline & downtime calendar alignment",
       "Side-by-side single visit vs. VIP Membership math",
@@ -716,7 +716,7 @@ export const GUEST_REVIEWS: GuestReview[] = [
     date: "Verified Guest · Last month",
     rating: 5,
     quote:
-      "I was nervous about looking frozen before my wedding. Maya used the tiniest micro-doses and texted me on day 14 to check in—everyone just asked if I had taken an extra week of vacation.",
+      "I was nervous about looking frozen before my wedding. Maya used the tiniest micro-doses and texted me on day 14 to check in, everyone just asked if I had taken an extra week of vacation.",
     initials: "LT",
     accentTone: "evergreen",
   },
@@ -759,7 +759,7 @@ export const FAQS: FaqItem[] = [
     id: "faq-natural",
     question: "Will my injectable results look subtle and natural?",
     answer:
-      "Yes—natural, rested balance is our core signature. Every dosing map starts conservatively during your dynamic muscle study, and we invite every guest back for a complimentary 14-day check so refinements remain effortless and undetectable.",
+      "Yes, natural, rested balance is our core signature. Every dosing map starts conservatively during your dynamic muscle study, and we invite every guest back for a complimentary 14-day check so refinements remain effortless and undetectable.",
   },
   {
     id: "faq-prep",
@@ -777,19 +777,19 @@ export const FAQS: FaqItem[] = [
     id: "faq-vip",
     question: "How does the VIP Glow Membership work?",
     answer:
-      "VIP Members invest a predictable monthly credit that banks directly toward treatments, unlocking 15–18% preferred pricing on neuromodulators, BBL sessions, clinical facials, and medical skincare—plus priority Thursday/Saturday consult blocks and complimentary annual VISIA 3D tracking.",
+      "VIP Members invest a predictable monthly credit that banks directly toward treatments, unlocking 15–18% preferred pricing on neuromodulators, BBL sessions, clinical facials, and medical skincare, plus priority Thursday/Saturday consult blocks and complimentary annual VISIA 3D tracking.",
   },
   {
     id: "faq-first-visit",
     question: "What happens if I am brand new to medical aesthetics?",
     answer:
-      "Start with a relaxed 1:1 Skin Consult & VISIA 3D Mapping session. There is zero obligation to treat the same day—many first-time guests leave with a tailored 3-to-12-month roadmap, clear pricing, and time to reflect before booking session one.",
+      "Start with a relaxed 1:1 Skin Consult & VISIA 3D Mapping session. There is zero obligation to treat the same day, many first-time guests leave with a tailored 3-to-12-month roadmap, clear pricing, and time to reflect before booking session one.",
   },
   {
     id: "faq-demo",
     question: "Is Solene Aesthetics a real medspa or a concept demo?",
     answer:
-      "Solene Aesthetics is a fictional concept demo showcasing how a modern medical aesthetics studio pairs serene editorial design with an interactive Glow Protocol Matcher, 1:1 Consultation Qualifier Funnel, and automated MedSpa GHL CRM pipeline. No real bookings, SMS messages, or deposits are processed.",
+      "Solene Aesthetics is a fictional concept demo showcasing how a modern medical aesthetics studio pairs serene editorial design with an interactive Glow Protocol Matcher, 1:1 Consultation Qualifier Funnel, and automated MedSpa CRM pipeline. No real bookings, SMS messages, or deposits are processed.",
   },
 ];
 
@@ -1093,7 +1093,7 @@ export function buildWebhookPayload(params: {
 }
 
 /* -------------------------------------------------------------------------- */
-/*                      MEDSPA GHL CRM DASHBOARD SEED                         */
+/*                      MEDSPA CRM DASHBOARD SEED                         */
 /* -------------------------------------------------------------------------- */
 
 export type CrmStageId =
@@ -1180,7 +1180,7 @@ export const CRM_INITIAL_LEADS: CrmLead[] = [
       {
         id: "sm1",
         sender: "studio",
-        text: "Hi Aria! Dr. Bennett reviewed your 6-week VISIA progress scan—collagen density is already trending up beautifully. Ready to hold session 2?",
+        text: "Hi Aria! Dr. Bennett reviewed your 6-week VISIA progress scan. Collagen density is already trending up beautifully. Ready to hold session 2?",
         time: "10:42 AM",
       },
       {
@@ -1192,7 +1192,7 @@ export const CRM_INITIAL_LEADS: CrmLead[] = [
       {
         id: "sm3",
         sender: "ai",
-        text: "Held Thursday at 11:00 AM with Dr. Bennett! Your VIP credit covers this session automatically—pre-care notes are on the way.",
+        text: "Held Thursday at 11:00 AM with Dr. Bennett! Your VIP credit covers this session automatically, pre-care notes are on the way.",
         time: "10:48 AM",
       },
     ],
@@ -1215,7 +1215,7 @@ export const CRM_INITIAL_LEADS: CrmLead[] = [
       {
         id: "sm1",
         sender: "guest",
-        text: "Saw your BBL reel—trying to clear sun spots on my cheeks before a summer trip to Italy.",
+        text: "Saw your BBL reel, trying to clear sun spots on my cheeks before a summer trip to Italy.",
         time: "9:55 AM",
       },
       {
@@ -1273,7 +1273,7 @@ export const CRM_INITIAL_LEADS: CrmLead[] = [
       {
         id: "sm2",
         sender: "guest",
-        text: "Love that—I just want to look rested, not frozen!",
+        text: "Love that, I just want to look rested, not frozen!",
         time: "8:51 AM",
       },
     ],
@@ -1352,7 +1352,7 @@ export const CRM_SIMULATED_LEADS: Omit<CrmLead, "id" | "createdAt">[] = [
       {
         id: "sim-s2",
         sender: "ai",
-        text: "Hi Chloe! Solene Concierge here—your Collagen + VIP preview saves ~$656/yr. Want to peek at Thursday 11 AM or Friday 10:15 AM?",
+        text: "Hi Chloe! Solene Concierge here. Your Collagen + VIP preview saves ~$656/yr. Want to peek at Thursday 11 AM or Friday 10:15 AM?",
         time: "Just now",
       },
     ],
@@ -1398,7 +1398,7 @@ export const CRM_SIMULATED_LEADS: Omit<CrmLead, "id" | "createdAt">[] = [
       {
         id: "sim-s2",
         sender: "ai",
-        text: "Congrats Simone! Timing is ideal—2 weeks ahead lets micro-doses settle naturally. Holding Thu 3 PM with Maya if you'd like it.",
+        text: "Congrats Simone! Timing is ideal. Two weeks ahead lets micro-doses settle naturally. Holding Thu 3 PM with Maya if you'd like it.",
         time: "Just now",
       },
     ],

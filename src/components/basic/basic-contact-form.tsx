@@ -137,7 +137,7 @@ export function BasicContactForm() {
         </span>
       </button>
 
-      <p className="font-mono text-[11px] text-muted-ink">
+      <p className="font-mono text-[12px] text-muted-ink">
         Static brochure demo form · No real appointment is booked.
       </p>
     </form>

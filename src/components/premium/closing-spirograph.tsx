@@ -101,7 +101,7 @@ export function ClosingSpirograph() {
       />
 
       <div className="relative z-10 mx-auto max-w-2xl">
-        <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-coral sm:text-[11px]">
+        <p className="font-mono text-[12px] font-semibold uppercase tracking-[0.16em] text-coral sm:text-[12px]">
           Begin With A Conversation
         </p>
 

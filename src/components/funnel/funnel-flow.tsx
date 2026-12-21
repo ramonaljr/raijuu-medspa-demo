@@ -12,7 +12,8 @@ import {
   UserRound,
 } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { AutomationTrace } from "@/components/funnel/automation-trace";
+import { NextSteps } from "@/components/crm/next-steps";
+import { CRM_LOOK } from "@/components/funnel/crm-dashboard";
 import {
   CONSULT_SLOTS,
   FUNNEL_EXPERIENCE_OPTIONS,
@@ -20,7 +21,6 @@ import {
   FUNNEL_PLAN_OPTIONS,
   FUNNEL_TIMELINE_OPTIONS,
   buildSmsPreview,
-  buildWebhookPayload,
   scoreMedspaLead,
   type CrmLead,
 } from "@/lib/solene-data";
@@ -58,10 +58,14 @@ export function FunnelFlow({
 
   const [step, setStep] = useState(0);
   const [goal, setGoal] = useState(normalizedGoal);
-  const [experience, setExperience] = useState<string>(FUNNEL_EXPERIENCE_OPTIONS[0].value);
-  const [timeline, setTimeline] = useState<string>(FUNNEL_TIMELINE_OPTIONS[0].value);
+  const [experience, setExperience] = useState<string>(
+    FUNNEL_EXPERIENCE_OPTIONS[0].value,
+  );
+  const [timeline, setTimeline] = useState<string>(
+    FUNNEL_TIMELINE_OPTIONS[0].value,
+  );
   const [planPreference, setPlanPreference] = useState<string>(
-    initialVip ? "vip-glow" : FUNNEL_PLAN_OPTIONS[0].value
+    initialVip ? "vip-glow" : FUNNEL_PLAN_OPTIONS[0].value,
   );
 
   const [firstName, setFirstName] = useState("");
@@ -78,7 +82,10 @@ export function FunnelFlow({
   }, []);
 
   useEffect(() => {
-    if (initialGoal && FUNNEL_GOAL_OPTIONS.some((o) => o.value === initialGoal)) {
+    if (
+      initialGoal &&
+      FUNNEL_GOAL_OPTIONS.some((o) => o.value === initialGoal)
+    ) {
       setGoal(initialGoal);
     }
   }, [initialGoal]);
@@ -99,12 +106,12 @@ export function FunnelFlow({
         planPreference,
         timeline,
       }),
-    [goal, experience, planPreference, timeline]
+    [goal, experience, planPreference, timeline],
   );
 
   const selectedSlot = useMemo(
     () => CONSULT_SLOTS.find((slot) => slot.id === selectedSlotId),
-    [selectedSlotId]
+    [selectedSlotId],
   );
 
   const slotLabel = selectedSlot
@@ -113,35 +120,7 @@ export function FunnelFlow({
 
   const smsText = useMemo(
     () => buildSmsPreview(firstName || "Elena", scoreResult, slotLabel),
-    [firstName, scoreResult, slotLabel]
-  );
-
-  const webhookPayload = useMemo(
-    () =>
-      buildWebhookPayload({
-        firstName: firstName || "Elena",
-        lastName: lastName || "Vance",
-        email: email || "elena.vance@example.com",
-        phone: phone || "(480) 555-0194",
-        goal,
-        experience,
-        planPreference,
-        timeline,
-        slotLabel,
-        score: scoreResult,
-      }),
-    [
-      firstName,
-      lastName,
-      email,
-      phone,
-      goal,
-      experience,
-      planPreference,
-      timeline,
-      slotLabel,
-      scoreResult,
-    ]
+    [firstName, scoreResult, slotLabel],
   );
 
   function handlePrefillSample() {
@@ -155,7 +134,9 @@ export function FunnelFlow({
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!firstName.trim() || !email.trim().includes("@") || !phone.trim()) {
-      setError("Please add your first name, a valid email, and mobile number (or click Prefill sample guest).");
+      setError(
+        "Please add your first name, a valid email, and mobile number (or click Prefill sample guest).",
+      );
       return;
     }
 
@@ -197,7 +178,11 @@ export function FunnelFlow({
     const chosen = CONSULT_SLOTS.find((s) => s.id === slotId);
     if (!chosen || !submittedLeadId) return;
     const label = `${chosen.date} · ${chosen.time} (${chosen.provider})`;
-    const bookedSms = buildSmsPreview(firstName.trim() || "there", scoreResult, label);
+    const bookedSms = buildSmsPreview(
+      firstName.trim() || "there",
+      scoreResult,
+      label,
+    );
     onSlotBooked(submittedLeadId, label, bookedSms);
   }
 
@@ -222,18 +207,21 @@ export function FunnelFlow({
       >
         <div className="grid gap-6 lg:grid-cols-12">
           {/* Personalized Treatment Plan & VIP Estimate */}
-          <div className="rounded-3xl border border-peach/25 bg-peach p-6 text-evergreen shadow-2xl shadow-black/20 sm:p-8 lg:col-span-7">
+          <div className="rounded-3xl border border-coral bg-peach p-6 text-evergreen shadow-2xl shadow-black/20 sm:p-8 lg:col-span-7">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-evergreen px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-peach">
-                <CheckCircle2 className="h-3.5 w-3.5 text-coral" aria-hidden="true" />
-                Live Synced to GHL CRM
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-evergreen px-3 py-1 text-[12px] font-semibold text-peach">
+                <CheckCircle2
+                  className="h-3.5 w-3.5 text-[#b23a20]"
+                  aria-hidden="true"
+                />
+                Sent to the CRM
               </span>
-              <span className="rounded-full border border-evergreen/15 bg-pure/80 px-3 py-1 font-mono text-[11px] font-semibold text-evergreen">
+              <span className="rounded-full border border-evergreen/15 bg-pure/80 px-3 py-1 text-[12px] font-semibold text-evergreen">
                 Fit Score {scoreResult.score} / 99 · {scoreResult.tier}
               </span>
             </div>
 
-            <h2 className="mt-5 font-serif text-4xl leading-[1.08] text-evergreen sm:text-5xl">
+            <h2 className="mt-5 font-medium tracking-[-0.035em] text-4xl leading-[1.08] text-evergreen sm:text-5xl">
               Your {scoreResult.goalLabel} plan is ready, {firstName.trim()}.
             </h2>
             <p className="mt-3 max-w-xl text-sm leading-relaxed text-evergreen/75">
@@ -242,34 +230,26 @@ export function FunnelFlow({
 
             <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
               <div className="rounded-2xl border border-evergreen/10 bg-pure p-3.5">
-                <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted-ink">
-                  Annual Plan Est.
-                </p>
-                <p className="mt-1 font-serif text-2xl text-evergreen tabular-nums">
+                <p className="text-[12px] text-muted-ink">Annual Plan Est.</p>
+                <p className="mt-1 font-medium tracking-[-0.035em] text-2xl text-evergreen tabular-nums">
                   ${scoreResult.estimatedLtvUsd.toLocaleString()}
                 </p>
               </div>
               <div className="rounded-2xl border border-coral/25 bg-pure p-3.5">
-                <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-coral">
-                  VIP Savings
-                </p>
-                <p className="mt-1 font-serif text-2xl text-coral tabular-nums">
+                <p className="text-[12px] text-[#b23a20]">VIP Savings</p>
+                <p className="mt-1 font-medium tracking-[-0.035em] text-2xl text-[#b23a20] tabular-nums">
                   ${scoreResult.estimatedVipSavings.toLocaleString()}
                 </p>
               </div>
               <div className="rounded-2xl border border-evergreen/10 bg-pure p-3.5">
-                <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted-ink">
-                  Monthly Option
-                </p>
-                <p className="mt-1 font-serif text-2xl text-evergreen tabular-nums">
+                <p className="text-[12px] text-muted-ink">Monthly Option</p>
+                <p className="mt-1 font-medium tracking-[-0.035em] text-2xl text-evergreen tabular-nums">
                   ${scoreResult.vipMonthlyUsd}/mo
                 </p>
               </div>
               <div className="rounded-2xl border border-evergreen/10 bg-pure p-3.5">
-                <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted-ink">
-                  First Visit Est.
-                </p>
-                <p className="mt-1 font-serif text-2xl text-evergreen tabular-nums">
+                <p className="text-[12px] text-muted-ink">First Visit Est.</p>
+                <p className="mt-1 font-medium tracking-[-0.035em] text-2xl text-evergreen tabular-nums">
                   ${scoreResult.estimatedFirstVisitUsd}
                 </p>
               </div>
@@ -279,9 +259,9 @@ export function FunnelFlow({
               <button
                 type="button"
                 onClick={() => onOpenCrm(submittedLeadId)}
-                className="inline-flex items-center gap-2 rounded-full bg-evergreen px-6 py-3 text-sm font-semibold text-pure transition-colors hover:bg-coral"
+                className="inline-flex items-center gap-2 rounded-full bg-evergreen px-6 py-3 text-sm font-semibold text-pure transition-colors hover:bg-evergreen-elevated"
               >
-                Inspect in GHL CRM →
+                See it in the CRM →
               </button>
               <button
                 type="button"
@@ -295,20 +275,24 @@ export function FunnelFlow({
           </div>
 
           {/* 1:1 Consult Slot Picker */}
-          <div className="flex flex-col rounded-3xl border border-white/12 bg-evergreen-card p-6 sm:p-7 lg:col-span-5">
-            <div className="flex items-center gap-2 text-peach">
-              <CalendarCheck2 className="h-4 w-4 text-coral" aria-hidden="true" />
-              <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em]">
+          <div className="flex flex-col rounded-3xl border border-line bg-pure p-6 sm:p-7 lg:col-span-5">
+            <div className="flex items-center gap-2 text-[#b23a20]">
+              <CalendarCheck2
+                className="h-4 w-4 text-[#b23a20]"
+                aria-hidden="true"
+              />
+              <span className="text-[12px] font-semibold ">
                 Hold a 1:1 Consult Slot
               </span>
             </div>
-            <h3 className="mt-2 font-serif text-2xl text-pure">
+            <h3 className="mt-2 font-medium tracking-[-0.035em] text-2xl text-ink">
               {scoreResult.recommendedConsultDuration}
             </h3>
-            <p className="mt-1.5 text-xs leading-relaxed text-muted-inverse">
+            <p className="mt-1.5 text-xs leading-relaxed text-muted-ink">
               Picking a time instantly promotes your card from{" "}
-              <span className="text-peach">Consult Scored</span> to{" "}
-              <span className="text-peach">Consult Booked</span> inside the GHL CRM tab.
+              <span className="text-[#b23a20]">Consult Scored</span> to{" "}
+              <span className="text-[#b23a20]">Consult Booked</span> inside the
+              CRM tab.
             </p>
 
             <div className="mt-5 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-1">
@@ -321,8 +305,8 @@ export function FunnelFlow({
                     onClick={() => handleBookSlot(slot.id)}
                     className={`flex items-center justify-between gap-3 rounded-2xl border px-4 py-3 text-left transition-all ${
                       isSelected
-                        ? "border-coral bg-coral text-pure shadow-lg shadow-coral/25"
-                        : "border-white/12 bg-white/[0.04] text-pure hover:border-peach/45 hover:bg-evergreen-elevated"
+                        ? "border-coral bg-coral text-ink shadow-lg shadow-coral/25"
+                        : "border-line bg-stone text-ink hover:border-coral hover:bg-stone"
                     }`}
                   >
                     <div>
@@ -331,17 +315,17 @@ export function FunnelFlow({
                       </p>
                       <p
                         className={`mt-0.5 text-xs ${
-                          isSelected ? "text-white/90" : "text-muted-inverse"
+                          isSelected ? "text-muted-ink" : "text-muted-ink"
                         }`}
                       >
                         {slot.provider}
                       </p>
                     </div>
                     <span
-                      className={`inline-flex shrink-0 items-center rounded-full px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.1em] ${
+                      className={`inline-flex shrink-0 items-center rounded-full px-2.5 py-1 text-[12px] font-semibold ${
                         isSelected
                           ? "bg-pure text-evergreen"
-                          : "bg-white/10 text-peach"
+                          : "bg-white/10 text-[#b23a20]"
                       }`}
                     >
                       {isSelected ? "Held" : "Hold"}
@@ -352,24 +336,18 @@ export function FunnelFlow({
             </div>
 
             {selectedSlot && (
-              <div className="mt-4 rounded-2xl border border-coral/35 bg-coral/12 px-4 py-3 text-xs text-peach">
+              <div className="mt-4 rounded-2xl border border-coral/35 bg-peach px-4 py-3 text-xs text-[#b23a20]">
                 Slot held for{" "}
-                <strong className="text-pure">
+                <strong className="text-ink">
                   {selectedSlot.date} at {selectedSlot.time}
                 </strong>
-                . Stage updated live in CRM!
+                . The CRM is up to date.
               </div>
             )}
           </div>
         </div>
 
-        {/* 4s Replayable Automation Trace */}
-        <AutomationTrace
-          payload={webhookPayload}
-          smsText={smsText}
-          guestName={`${firstName} ${lastName}`.trim() || "Guest"}
-          autoPlay
-        />
+        <NextSteps {...CRM_LOOK} name={firstName} message={smsText} />
       </motion.div>
     );
   }
@@ -381,9 +359,9 @@ export function FunnelFlow({
   return (
     <div className="grid gap-6 lg:grid-cols-12">
       {/* Main Interactive Qualifier Card */}
-      <div className="rounded-3xl border border-white/12 bg-evergreen-card/95 p-6 shadow-2xl shadow-black/25 sm:p-8 lg:col-span-8">
+      <div className="rounded-3xl border border-line bg-pure p-6 shadow-2xl shadow-black/25 sm:p-8 lg:col-span-8">
         {/* Stepper Header */}
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-5">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-line pb-5">
           <div className="flex items-center gap-2">
             {STEP_META.map((item, idx) => {
               const active = idx === step;
@@ -397,19 +375,19 @@ export function FunnelFlow({
                   }}
                   className={`inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-medium transition-colors ${
                     active
-                      ? "border-coral bg-coral text-pure"
+                      ? "border-coral bg-coral text-ink"
                       : complete
-                        ? "border-peach/40 bg-peach/12 text-peach hover:bg-peach/20"
-                        : "border-white/10 bg-white/[0.03] text-white/45"
+                        ? "border-coral bg-peach text-[#b23a20] hover:bg-peach"
+                        : "border-line bg-stone text-muted-ink"
                   }`}
                 >
-                  <span className="font-mono text-[10px]">0{idx + 1}</span>
+                  <span className="text-[12px]">0{idx + 1}</span>
                   <span className="hidden sm:inline">{item.label}</span>
                 </button>
               );
             })}
           </div>
-          <span className="font-mono text-[11px] text-muted-inverse">
+          <span className="text-[12px] text-muted-ink">
             Step {step + 1} of 4
           </span>
         </div>
@@ -424,10 +402,10 @@ export function FunnelFlow({
               transition={{ duration: 0.25 }}
               className="mt-6"
             >
-              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-peach">
+              <p className="text-[12px] text-[#b23a20]">
                 01 · Primary Skin Goal
               </p>
-              <h2 className="mt-2 font-serif text-3xl text-pure sm:text-4xl">
+              <h2 className="mt-2 font-medium tracking-[-0.035em] text-3xl text-ink sm:text-4xl">
                 What would feel most restorative for your skin?
               </h2>
               <div className="mt-6 grid gap-3 sm:grid-cols-2">
@@ -440,24 +418,26 @@ export function FunnelFlow({
                       onClick={() => setGoal(opt.value)}
                       className={`group rounded-2xl border p-4 text-left transition-all ${
                         selected
-                          ? "border-coral bg-coral/15 shadow-lg shadow-coral/10"
-                          : "border-white/10 bg-white/[0.03] hover:border-white/25 hover:bg-white/[0.06]"
+                          ? "border-coral bg-peach shadow-lg shadow-coral/10"
+                          : "border-line bg-stone hover:border-line hover:bg-stone"
                       }`}
                     >
                       <div className="flex items-start justify-between gap-2">
-                        <p className="text-sm font-semibold text-pure">{opt.label}</p>
+                        <p className="text-sm font-semibold text-ink">
+                          {opt.label}
+                        </p>
                         <span
                           className={`mt-0.5 h-4 w-4 shrink-0 rounded-full border-2 transition-colors ${
                             selected
                               ? "border-coral bg-coral"
-                              : "border-white/25 group-hover:border-peach/60"
+                              : "border-line group-hover:border-coral"
                           }`}
                         />
                       </div>
-                      <p className="mt-1.5 text-xs leading-relaxed text-muted-inverse">
+                      <p className="mt-1.5 text-xs leading-relaxed text-muted-ink">
                         {opt.sublabel}
                       </p>
-                      <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.12em] text-peach/90">
+                      <p className="mt-3 text-[12px] text-[#b23a20]">
                         Est. plan value ${opt.baseValue.toLocaleString()}
                       </p>
                     </button>
@@ -469,7 +449,7 @@ export function FunnelFlow({
                 <button
                   type="button"
                   onClick={() => setStep(1)}
-                  className="inline-flex items-center gap-2 rounded-full bg-coral px-6 py-3 text-sm font-semibold text-pure transition-colors hover:bg-coral-hover"
+                  className="inline-flex items-center gap-2 rounded-full bg-coral px-6 py-3 text-sm font-semibold text-ink transition-colors hover:bg-[#f76f55]"
                 >
                   Continue
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -487,10 +467,10 @@ export function FunnelFlow({
               transition={{ duration: 0.25 }}
               className="mt-6"
             >
-              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-peach">
+              <p className="text-[12px] text-[#b23a20]">
                 02 · Treatment Experience &amp; Pacing
               </p>
-              <h2 className="mt-2 font-serif text-3xl text-pure sm:text-4xl">
+              <h2 className="mt-2 font-medium tracking-[-0.035em] text-3xl text-ink sm:text-4xl">
                 How familiar are you with medical aesthetics?
               </h2>
               <div className="mt-6 grid gap-3">
@@ -503,17 +483,21 @@ export function FunnelFlow({
                       onClick={() => setExperience(opt.value)}
                       className={`flex items-center justify-between gap-4 rounded-2xl border p-4 text-left transition-all ${
                         selected
-                          ? "border-coral bg-coral/15"
-                          : "border-white/10 bg-white/[0.03] hover:border-white/25"
+                          ? "border-coral bg-peach"
+                          : "border-line bg-stone hover:border-line"
                       }`}
                     >
                       <div>
-                        <p className="text-sm font-semibold text-pure">{opt.label}</p>
-                        <p className="mt-1 text-xs text-muted-inverse">{opt.sublabel}</p>
+                        <p className="text-sm font-semibold text-ink">
+                          {opt.label}
+                        </p>
+                        <p className="mt-1 text-xs text-muted-ink">
+                          {opt.sublabel}
+                        </p>
                       </div>
                       <span
                         className={`h-4 w-4 shrink-0 rounded-full border-2 ${
-                          selected ? "border-coral bg-coral" : "border-white/25"
+                          selected ? "border-coral bg-coral" : "border-line"
                         }`}
                       />
                     </button>
@@ -522,7 +506,7 @@ export function FunnelFlow({
               </div>
 
               <div className="mt-6">
-                <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-inverse">
+                <p className="text-[12px] text-muted-ink">
                   Ideal Visit Timeline
                 </p>
                 <div className="mt-2.5 grid gap-2.5 sm:grid-cols-3">
@@ -536,13 +520,13 @@ export function FunnelFlow({
                         className={`rounded-2xl border px-3.5 py-3 text-left transition-colors ${
                           selected
                             ? "border-peach bg-peach text-evergreen"
-                            : "border-white/10 bg-white/[0.03] text-pure hover:border-white/25"
+                            : "border-line bg-stone text-ink hover:border-line"
                         }`}
                       >
                         <p className="text-xs font-semibold">{opt.label}</p>
                         <p
-                          className={`mt-1 text-[11px] ${
-                            selected ? "text-evergreen/75" : "text-muted-inverse"
+                          className={`mt-1 text-[12px] ${
+                            selected ? "text-evergreen/75" : "text-muted-ink"
                           }`}
                         >
                           {opt.sublabel}
@@ -557,14 +541,14 @@ export function FunnelFlow({
                 <button
                   type="button"
                   onClick={() => setStep(0)}
-                  className="rounded-full border border-white/15 px-5 py-2.5 text-xs font-semibold text-white/80 hover:border-white/35 hover:text-pure"
+                  className="rounded-full border border-line px-5 py-2.5 text-xs font-semibold text-muted-ink hover:border-line hover:text-ink"
                 >
                   Back
                 </button>
                 <button
                   type="button"
                   onClick={() => setStep(2)}
-                  className="inline-flex items-center gap-2 rounded-full bg-coral px-6 py-3 text-sm font-semibold text-pure transition-colors hover:bg-coral-hover"
+                  className="inline-flex items-center gap-2 rounded-full bg-coral px-6 py-3 text-sm font-semibold text-ink transition-colors hover:bg-[#f76f55]"
                 >
                   Continue
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -582,10 +566,10 @@ export function FunnelFlow({
               transition={{ duration: 0.25 }}
               className="mt-6"
             >
-              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-peach">
+              <p className="text-[12px] text-[#b23a20]">
                 03 · Membership / Budget Preference
               </p>
-              <h2 className="mt-2 font-serif text-3xl text-pure sm:text-4xl">
+              <h2 className="mt-2 font-medium tracking-[-0.035em] text-3xl text-ink sm:text-4xl">
                 How would you like to structure your visits?
               </h2>
               <div className="mt-6 grid gap-3">
@@ -598,26 +582,30 @@ export function FunnelFlow({
                       onClick={() => setPlanPreference(opt.value)}
                       className={`flex flex-wrap items-center justify-between gap-4 rounded-2xl border p-4 text-left transition-all ${
                         selected
-                          ? "border-coral bg-coral/15"
-                          : "border-white/10 bg-white/[0.03] hover:border-white/25"
+                          ? "border-coral bg-peach"
+                          : "border-line bg-stone hover:border-line"
                       }`}
                     >
                       <div>
-                        <p className="text-sm font-semibold text-pure">{opt.label}</p>
-                        <p className="mt-1 text-xs text-muted-inverse">{opt.sublabel}</p>
+                        <p className="text-sm font-semibold text-ink">
+                          {opt.label}
+                        </p>
+                        <p className="mt-1 text-xs text-muted-ink">
+                          {opt.sublabel}
+                        </p>
                       </div>
                       <div className="text-right">
                         {opt.monthlyEst > 0 ? (
-                          <p className="font-serif text-xl text-peach tabular-nums">
+                          <p className="font-medium tracking-[-0.035em] text-xl text-[#b23a20] tabular-nums">
                             ${opt.monthlyEst}/mo
                           </p>
                         ) : (
-                          <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-white/70">
+                          <p className="text-[12px] text-muted-ink">
                             Pay per visit
                           </p>
                         )}
                         {opt.vipDiscountPct > 0 && (
-                          <p className="font-mono text-[10px] text-coral">
+                          <p className="text-[12px] text-[#b23a20]">
                             Save ~{opt.vipDiscountPct}%
                           </p>
                         )}
@@ -631,14 +619,14 @@ export function FunnelFlow({
                 <button
                   type="button"
                   onClick={() => setStep(1)}
-                  className="rounded-full border border-white/15 px-5 py-2.5 text-xs font-semibold text-white/80 hover:border-white/35 hover:text-pure"
+                  className="rounded-full border border-line px-5 py-2.5 text-xs font-semibold text-muted-ink hover:border-line hover:text-ink"
                 >
                   Back
                 </button>
                 <button
                   type="button"
                   onClick={() => setStep(3)}
-                  className="inline-flex items-center gap-2 rounded-full bg-coral px-6 py-3 text-sm font-semibold text-pure transition-colors hover:bg-coral-hover"
+                  className="inline-flex items-center gap-2 rounded-full bg-coral px-6 py-3 text-sm font-semibold text-ink transition-colors hover:bg-[#f76f55]"
                 >
                   Final Step
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -659,17 +647,17 @@ export function FunnelFlow({
             >
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
-                  <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-peach">
+                  <p className="text-[12px] text-[#b23a20]">
                     04 · Guest Details
                   </p>
-                  <h2 className="mt-2 font-serif text-3xl text-pure sm:text-4xl">
+                  <h2 className="mt-2 font-medium tracking-[-0.035em] text-3xl text-ink sm:text-4xl">
                     Where should we send your plan preview?
                   </h2>
                 </div>
                 <button
                   type="button"
                   onClick={handlePrefillSample}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-peach/40 bg-peach/12 px-4 py-2 text-xs font-semibold text-peach transition-colors hover:bg-peach hover:text-evergreen"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-coral bg-peach px-4 py-2 text-xs font-semibold text-[#b23a20] transition-colors hover:bg-peach hover:text-evergreen"
                 >
                   <UserRound className="h-3.5 w-3.5" aria-hidden="true" />
                   Prefill sample guest
@@ -680,7 +668,7 @@ export function FunnelFlow({
                 <div>
                   <label
                     htmlFor="solene-fn"
-                    className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-inverse"
+                    className="text-[12px] text-muted-ink"
                   >
                     First Name
                   </label>
@@ -690,13 +678,13 @@ export function FunnelFlow({
                     value={firstName}
                     onChange={(e) => setFirstName(e.target.value)}
                     placeholder="Elena"
-                    className="mt-1.5 w-full rounded-2xl border border-white/15 bg-evergreen px-4 py-3 text-sm text-pure placeholder:text-white/30 outline-none transition-colors focus:border-coral"
+                    className="mt-1.5 w-full rounded-2xl border border-line bg-evergreen px-4 py-3 text-sm text-pure placeholder:text-white/30 outline-none transition-colors focus:border-coral"
                   />
                 </div>
                 <div>
                   <label
                     htmlFor="solene-ln"
-                    className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-inverse"
+                    className="text-[12px] text-muted-ink"
                   >
                     Last Name
                   </label>
@@ -706,13 +694,13 @@ export function FunnelFlow({
                     value={lastName}
                     onChange={(e) => setLastName(e.target.value)}
                     placeholder="Vance"
-                    className="mt-1.5 w-full rounded-2xl border border-white/15 bg-evergreen px-4 py-3 text-sm text-pure placeholder:text-white/30 outline-none transition-colors focus:border-coral"
+                    className="mt-1.5 w-full rounded-2xl border border-line bg-evergreen px-4 py-3 text-sm text-pure placeholder:text-white/30 outline-none transition-colors focus:border-coral"
                   />
                 </div>
                 <div>
                   <label
                     htmlFor="solene-email"
-                    className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-inverse"
+                    className="text-[12px] text-muted-ink"
                   >
                     Email Address
                   </label>
@@ -722,13 +710,13 @@ export function FunnelFlow({
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="elena.vance@example.com"
-                    className="mt-1.5 w-full rounded-2xl border border-white/15 bg-evergreen px-4 py-3 text-sm text-pure placeholder:text-white/30 outline-none transition-colors focus:border-coral"
+                    className="mt-1.5 w-full rounded-2xl border border-line bg-evergreen px-4 py-3 text-sm text-pure placeholder:text-white/30 outline-none transition-colors focus:border-coral"
                   />
                 </div>
                 <div>
                   <label
                     htmlFor="solene-phone"
-                    className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-inverse"
+                    className="text-[12px] text-muted-ink"
                   >
                     Mobile (SMS Preview)
                   </label>
@@ -738,33 +726,37 @@ export function FunnelFlow({
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="(480) 555-0194"
-                    className="mt-1.5 w-full rounded-2xl border border-white/15 bg-evergreen px-4 py-3 text-sm text-pure placeholder:text-white/30 outline-none transition-colors focus:border-coral"
+                    className="mt-1.5 w-full rounded-2xl border border-line bg-evergreen px-4 py-3 text-sm text-pure placeholder:text-white/30 outline-none transition-colors focus:border-coral"
                   />
                 </div>
               </div>
 
               {error && (
-                <p className="mt-4 rounded-xl border border-coral/45 bg-coral/15 px-3.5 py-2.5 text-xs text-peach">
+                <p className="mt-4 rounded-xl border border-coral/45 bg-peach px-3.5 py-2.5 text-xs text-[#b23a20]">
                   {error}
                 </p>
               )}
 
-              <p className="mt-4 flex items-center gap-2 text-[11px] text-muted-inverse">
-                <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-coral" aria-hidden="true" />
-                Demo mode only — submitting adds a live record to the GHL CRM tab in this browser.
+              <p className="mt-4 flex items-center gap-2 text-[12px] text-muted-ink">
+                <ShieldCheck
+                  className="h-3.5 w-3.5 shrink-0 text-[#b23a20]"
+                  aria-hidden="true"
+                />
+                This is a demo. Sending it adds a sample lead to the CRM tab in
+                this browser.
               </p>
 
               <div className="mt-7 flex items-center justify-between gap-3">
                 <button
                   type="button"
                   onClick={() => setStep(2)}
-                  className="rounded-full border border-white/15 px-5 py-2.5 text-xs font-semibold text-white/80 hover:border-white/35 hover:text-pure"
+                  className="rounded-full border border-line px-5 py-2.5 text-xs font-semibold text-muted-ink hover:border-line hover:text-ink"
                 >
                   Back
                 </button>
                 <button
                   type="submit"
-                  className="inline-flex items-center gap-2 rounded-full bg-coral px-6 py-3 text-sm font-semibold text-pure shadow-lg shadow-coral/25 transition-colors hover:bg-coral-hover"
+                  className="inline-flex items-center gap-2 rounded-full bg-coral px-6 py-3 text-sm font-semibold text-ink shadow-lg shadow-coral/25 transition-colors hover:bg-[#f76f55]"
                 >
                   Reveal My Skin Plan
                   <Sparkles className="h-4 w-4" aria-hidden="true" />
@@ -777,21 +769,21 @@ export function FunnelFlow({
 
       {/* Right Column: Live Plan & Fit Score Preview */}
       <aside className="flex flex-col gap-4 lg:col-span-4">
-        <div className="rounded-3xl border border-peach/20 bg-peach p-6 text-evergreen shadow-xl shadow-black/15">
+        <div className="rounded-3xl border border-coral bg-peach p-6 text-evergreen shadow-xl shadow-black/15">
           <div className="flex items-center justify-between">
-            <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-evergreen/70">
+            <span className="text-[12px] font-semibold text-evergreen/70">
               Live AI Fit Preview
             </span>
-            <span className="rounded-full bg-evergreen px-2.5 py-1 font-mono text-[10px] font-semibold text-peach">
+            <span className="rounded-full bg-evergreen px-2.5 py-1 text-[12px] font-semibold text-peach">
               {scoreResult.tier}
             </span>
           </div>
 
           <div className="mt-4 flex items-baseline gap-2">
-            <span className="font-serif text-5xl text-evergreen tabular-nums">
+            <span className="font-medium tracking-[-0.035em] text-5xl text-evergreen tabular-nums">
               {scoreResult.score}
             </span>
-            <span className="font-mono text-xs text-evergreen/60">/ 99 score</span>
+            <span className="text-xs text-evergreen/75">/ 99 score</span>
           </div>
 
           <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-evergreen/12">
@@ -804,43 +796,50 @@ export function FunnelFlow({
           <div className="mt-5 space-y-2.5 border-t border-evergreen/12 pt-4 text-xs">
             <div className="flex items-center justify-between gap-2">
               <span className="text-evergreen/70">Selected Focus</span>
-              <span className="font-semibold text-evergreen">{scoreResult.goalLabel}</span>
+              <span className="font-semibold text-evergreen">
+                {scoreResult.goalLabel}
+              </span>
             </div>
             <div className="flex items-center justify-between gap-2">
               <span className="text-evergreen/70">Plan Structure</span>
-              <span className="font-semibold text-evergreen">{scoreResult.planLabel}</span>
+              <span className="font-semibold text-evergreen">
+                {scoreResult.planLabel}
+              </span>
             </div>
             <div className="flex items-center justify-between gap-2">
               <span className="text-evergreen/70">Est. Annual Value</span>
-              <span className="font-mono font-semibold text-evergreen tabular-nums">
+              <span className="font-semibold text-evergreen tabular-nums">
                 ${scoreResult.estimatedLtvUsd.toLocaleString()}
               </span>
             </div>
             <div className="flex items-center justify-between gap-2">
               <span className="text-evergreen/70">VIP Annual Savings</span>
-              <span className="font-mono font-semibold text-coral tabular-nums">
+              <span className="font-semibold text-[#b23a20] tabular-nums">
                 ${scoreResult.estimatedVipSavings.toLocaleString()}
               </span>
             </div>
           </div>
         </div>
 
-        <div className="rounded-3xl border border-white/10 bg-evergreen-card p-5">
-          <div className="flex items-center gap-2 text-peach">
-            <Clock3 className="h-4 w-4 text-coral" aria-hidden="true" />
-            <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em]">
+        <div className="rounded-3xl border border-line bg-pure p-5">
+          <div className="flex items-center gap-2 text-[#b23a20]">
+            <Clock3 className="h-4 w-4 text-[#b23a20]" aria-hidden="true" />
+            <span className="text-[12px] font-semibold ">
               What Happens Next
             </span>
           </div>
-          <ol className="mt-3 space-y-2.5 text-xs leading-relaxed text-muted-inverse">
+          <ol className="mt-3 space-y-2.5 text-xs leading-relaxed text-muted-ink">
             <li>
-              <strong className="text-pure">1. Instant CRM sync:</strong> Your card appears live in the MedSpa GHL Kanban.
+              <strong className="text-ink">1. Your card appears:</strong> It
+              shows up in the CRM pipeline.
             </li>
             <li>
-              <strong className="text-pure">2. 31-sec concierge SMS:</strong> Automated prep guide + consult hold prompt fires.
+              <strong className="text-ink">2. A text goes out:</strong> It has
+              prep notes and a time to confirm.
             </li>
             <li>
-              <strong className="text-pure">3. VISIA 3D consult:</strong> Unhurried 1:1 roadmap with transparent pricing.
+              <strong className="text-ink">3. VISIA 3D consult:</strong>{" "}
+              Unhurried 1:1 roadmap with transparent pricing.
             </li>
           </ol>
         </div>
