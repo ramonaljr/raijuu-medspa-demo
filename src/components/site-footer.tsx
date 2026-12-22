@@ -55,7 +55,7 @@ export function SiteFooter({ tone = "dark" }: SiteFooterProps) {
                 }`}
               >
                 <CheckCircle2
-                  className="h-4 w-4 shrink-0 text-coral"
+                  className="h-4 w-4 shrink-0 text-coral-light"
                   aria-hidden="true"
                 />
                 Subscribed in demo mode — no real emails sent.
@@ -128,8 +128,8 @@ export function SiteFooter({ tone = "dark" }: SiteFooterProps) {
                       href={item.href}
                       className={`transition-colors ${
                         isLight
-                          ? "text-ink/80 hover:text-coral"
-                          : "text-white/75 hover:text-coral"
+                          ? "text-ink/80 hover:text-coral-ink"
+                          : "text-white/75 hover:text-coral-light"
                       }`}
                     >
                       {item.label}
@@ -153,8 +153,8 @@ export function SiteFooter({ tone = "dark" }: SiteFooterProps) {
                     href="/basic"
                     className={`transition-colors ${
                       isLight
-                        ? "text-ink/80 hover:text-coral"
-                        : "text-white/75 hover:text-coral"
+                        ? "text-ink/80 hover:text-coral-ink"
+                        : "text-white/75 hover:text-coral-light"
                     }`}
                   >
                     Basic Brochure Site
@@ -165,8 +165,8 @@ export function SiteFooter({ tone = "dark" }: SiteFooterProps) {
                     href="/"
                     className={`transition-colors ${
                       isLight
-                        ? "text-ink/80 hover:text-coral"
-                        : "text-white/75 hover:text-coral"
+                        ? "text-ink/80 hover:text-coral-ink"
+                        : "text-white/75 hover:text-coral-light"
                     }`}
                   >
                     Premium Showcase
@@ -177,8 +177,8 @@ export function SiteFooter({ tone = "dark" }: SiteFooterProps) {
                     href="/funnel"
                     className={`transition-colors ${
                       isLight
-                        ? "text-ink/80 hover:text-coral"
-                        : "text-white/75 hover:text-coral"
+                        ? "text-ink/80 hover:text-coral-ink"
+                        : "text-white/75 hover:text-coral-light"
                     }`}
                   >
                     Consult Funnel + CRM
@@ -214,8 +214,8 @@ export function SiteFooter({ tone = "dark" }: SiteFooterProps) {
                     rel="noopener noreferrer"
                     className={`font-semibold underline underline-offset-4 transition-colors ${
                       isLight
-                        ? "text-evergreen hover:text-coral"
-                        : "text-peach hover:text-coral"
+                        ? "text-evergreen hover:text-coral-ink"
+                        : "text-peach hover:text-coral-light"
                     }`}
                   >
                     Book this build →
@@ -245,8 +245,8 @@ export function SiteFooter({ tone = "dark" }: SiteFooterProps) {
               rel="noopener noreferrer"
               className={`underline underline-offset-4 transition-colors ${
                 isLight
-                  ? "text-evergreen hover:text-coral"
-                  : "text-white/85 hover:text-coral"
+                  ? "text-evergreen hover:text-coral-ink"
+                  : "text-white/85 hover:text-coral-light"
               }`}
             >
               {hostBrand.label}
