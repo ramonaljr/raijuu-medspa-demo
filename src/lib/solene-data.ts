@@ -1084,7 +1084,7 @@ export function buildWebhookPayload(params: {
       vip_monthly_usd: params.score.vipMonthlyUsd,
     },
     automations_triggered: [
-      "ghl.contact_upsert",
+      "crm.contact_upsert",
       "ai.skin_fit_scored",
       "slack.concierge_vip_alert",
       "sms.precare_guide_dispatched",
