@@ -1,16 +1,13 @@
 "use client";
 
 import { CrmShell } from "@/components/crm/crm-shell";
-import type { CrmConfig, CrmProps, MessageRole } from "@/components/crm/types";
+import { day } from "@/components/crm/store";
+import type { CrmConfig, CrmProps } from "@/components/crm/types";
 import {
   CRM_SIMULATED_LEADS,
   CRM_STAGES,
   type CrmLead,
-  type CrmStageId,
 } from "@/lib/solene-data";
-
-const newId = (id: string) =>
-  `${id}-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
 
 const ODDS = [0.1, 0.35, 0.65, 0.85];
 
@@ -84,6 +81,162 @@ const CONFIG: CrmConfig<CrmLead> = {
         "A monthly treatment credit and member pricing. We can walk you through it at your visit.",
     },
   ],
+  fields: [
+    {
+      id: "plan",
+      label: "Plan",
+      type: "choice",
+      options: [
+        "Single Signature Visit",
+        "3-Session Curated Series",
+        "VIP Glow Membership",
+      ],
+    },
+    { id: "savings", label: "Member savings", type: "money" },
+    {
+      id: "skin",
+      label: "Skin type",
+      type: "choice",
+      options: ["Dry", "Oily", "Combination", "Sensitive"],
+    },
+    { id: "birthday", label: "Birthday", type: "date" },
+    { id: "allergies", label: "Allergies", type: "text" },
+    { id: "consent", label: "Consent form signed", type: "yesno" },
+  ],
+  objects: [
+    {
+      id: "memberships",
+      label: "Memberships",
+      single: "Membership",
+      fields: [
+        { id: "name", label: "Membership", type: "text" },
+        {
+          id: "status",
+          label: "Status",
+          type: "choice",
+          options: ["Trial", "Active", "Paused", "Ended"],
+        },
+        { id: "monthly", label: "Monthly price", type: "money" },
+        { id: "credits", label: "Visits left", type: "number" },
+        { id: "renews", label: "Renews on", type: "date" },
+      ],
+    },
+    {
+      id: "sessions",
+      label: "Treatments",
+      single: "Treatment",
+      fields: [
+        { id: "name", label: "Treatment", type: "text" },
+        {
+          id: "status",
+          label: "Status",
+          type: "choice",
+          options: ["Planned", "Booked", "Done", "Follow-up due"],
+        },
+        { id: "visit", label: "Visit number", type: "number" },
+        { id: "area", label: "Area", type: "text" },
+        {
+          id: "provider",
+          label: "Provider",
+          type: "choice",
+          options: ["Elena Chen", "Maya Laurent"],
+        },
+        { id: "date", label: "Date", type: "date" },
+      ],
+    },
+  ],
+  records: () => [
+    {
+      object: "memberships",
+      person: "Aria Kensington",
+      values: {
+        name: "VIP Glow",
+        status: "Active",
+        monthly: 289,
+        credits: 1,
+        renews: day(11),
+      },
+    },
+    {
+      object: "memberships",
+      person: "Claire Sato",
+      values: {
+        name: "VIP Glow",
+        status: "Active",
+        monthly: 289,
+        credits: 2,
+        renews: day(18),
+      },
+    },
+    {
+      object: "memberships",
+      person: "Nadia Okafor",
+      values: {
+        name: "VIP Glow",
+        status: "Trial",
+        monthly: 289,
+        credits: 1,
+        renews: day(26),
+      },
+    },
+    {
+      object: "sessions",
+      person: "Aria Kensington",
+      values: {
+        name: "Collagen biostimulator",
+        status: "Booked",
+        visit: 2,
+        area: "Cheeks",
+        provider: "Elena Chen",
+        date: day(6),
+      },
+    },
+    {
+      object: "sessions",
+      person: "Mila Navarro",
+      values: {
+        name: "BBL laser and HydraFacial",
+        status: "Planned",
+        visit: 1,
+        area: "Full face",
+        provider: "Elena Chen",
+      },
+    },
+    {
+      object: "sessions",
+      person: "Claire Sato",
+      values: {
+        name: "HydraFacial and LED",
+        status: "Follow-up due",
+        visit: 4,
+        area: "Full face",
+        provider: "Maya Laurent",
+        date: day(-3),
+      },
+    },
+  ],
+  rules: [
+    {
+      when: { type: "created" },
+      if: { field: "value", op: "more", value: "2500" },
+      then: { type: "task", title: "Send {name} the consent form", days: 0 },
+    },
+    {
+      when: { type: "stage", stage: "consult-booked" },
+      then: {
+        type: "task",
+        title: "Check {name}'s allergies before the visit",
+        days: 1,
+      },
+    },
+    {
+      when: { type: "stage", stage: "vip-member" },
+      then: {
+        type: "message",
+        text: "Welcome, {name}. Your membership is on, and your first visit is ready to book.",
+      },
+    },
+  ],
   toDeal: (lead) => ({
     id: lead.id,
     name: lead.name,
@@ -98,13 +251,7 @@ const CONFIG: CrmConfig<CrmLead> = {
     age: lead.createdAt,
     slot: lead.consultSlot,
     live: lead.isLiveSubmission,
-    fields: [
-      { label: "Plan", value: lead.planLabel },
-      {
-        label: "Member savings",
-        value: `$${lead.estSavings.toLocaleString("en-US")}`,
-      },
-    ],
+    values: { plan: lead.planLabel, savings: lead.estSavings },
     messages: lead.messages.map((m) => ({
       id: m.id,
       role:
@@ -112,19 +259,6 @@ const CONFIG: CrmConfig<CrmLead> = {
       text: m.text,
       time: m.time,
     })),
-  }),
-  move: (lead, stage) => ({ ...lead, stage: stage as CrmStageId }),
-  addMessage: (lead, role: MessageRole, text) => ({
-    ...lead,
-    messages: [
-      ...lead.messages,
-      {
-        id: newId(lead.id),
-        sender: role === "in" ? "guest" : role === "out" ? "studio" : "ai",
-        text,
-        time: "Just now",
-      },
-    ],
   }),
   sample: (n, id) => ({
     ...CRM_SIMULATED_LEADS[n % CRM_SIMULATED_LEADS.length],
