@@ -127,7 +127,7 @@ export function FunnelWorkspace() {
               />
             )}
             <Sparkles
-              className="relative z-10 h-3.5 w-3.5 text-coral"
+              className="relative z-10 h-3.5 w-3.5 text-coral-light"
               aria-hidden="true"
             />
             <span className="relative z-10">Guest Consult Funnel</span>

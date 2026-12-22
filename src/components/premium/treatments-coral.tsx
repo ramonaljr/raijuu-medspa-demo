@@ -95,7 +95,7 @@ function ElunoraTreatmentCard({
           </p>
         </div>
 
-        <p className="mt-3.5 text-[12px] font-medium text-coral transition-colors group-hover:text-coral-hover">
+        <p className="mt-3.5 text-[12px] font-medium text-coral-ink transition-colors group-hover:text-coral-hover">
           {cta}
         </p>
       </div>
@@ -134,7 +134,7 @@ export function TreatmentsCoral() {
       <div className="mx-auto max-w-[1160px] px-5 sm:px-8 lg:px-10">
         {/* Centered Header */}
         <div className="mx-auto max-w-2xl text-center">
-          <p className="font-mono text-[12px] font-semibold uppercase tracking-[0.16em] text-pure/82 sm:text-[12px]">
+          <p className="font-mono text-[12px] font-semibold uppercase tracking-[0.16em] text-pure sm:text-[12px]">
             The Treatment Menu
           </p>
           <h2
@@ -143,7 +143,7 @@ export function TreatmentsCoral() {
           >
             Find the care that feels right.
           </h2>
-          <p className="mx-auto mt-3.5 max-w-xl text-[14.5px] leading-[1.6] text-pure/88 sm:text-[15px]">
+          <p className="mx-auto mt-3.5 max-w-xl text-[14.5px] leading-[1.6] text-pure sm:text-[15px]">
             Explore a considered collection of treatments for skin health,
             facial balance and everyday wellbeing. Your practitioner will help
             you understand the options and decide what suits your goals.
@@ -275,7 +275,7 @@ export function TreatmentsCoral() {
                 </div>
 
                 <div className="mt-6">
-                  <p className="font-mono text-[12px] font-semibold uppercase tracking-[0.14em] text-coral">
+                  <p className="font-mono text-[12px] font-semibold uppercase tracking-[0.14em] text-coral-ink">
                     Included Clinical Protocol
                   </p>
                   <ul className="mt-3 grid gap-2 sm:grid-cols-2">
@@ -285,7 +285,7 @@ export function TreatmentsCoral() {
                         className="flex items-start gap-2 rounded-xl bg-peach/65 px-3 py-2.5 text-xs font-medium text-evergreen"
                       >
                         <Check
-                          className="mt-0.5 h-3.5 w-3.5 shrink-0 text-coral"
+                          className="mt-0.5 h-3.5 w-3.5 shrink-0 text-coral-ink"
                           aria-hidden="true"
                         />
                         {item}

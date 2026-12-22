@@ -56,7 +56,7 @@ export function EditorialSheet() {
             aria-labelledby="team-heading"
             className="scroll-mt-24 text-center"
           >
-            <p className="font-mono text-[12px] font-semibold uppercase tracking-[0.16em] text-coral sm:text-[12px]">
+            <p className="font-mono text-[12px] font-semibold uppercase tracking-[0.16em] text-coral-ink sm:text-[12px]">
               Meet Your Practitioners
             </p>
             <h2
@@ -87,7 +87,7 @@ export function EditorialSheet() {
             <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
               {/* Left Sticky Column */}
               <div className="lg:col-span-5 lg:sticky lg:top-28">
-                <p className="font-mono text-[12px] font-semibold uppercase tracking-[0.16em] text-coral sm:text-[12px]">
+                <p className="font-mono text-[12px] font-semibold uppercase tracking-[0.16em] text-coral-ink sm:text-[12px]">
                   Clear From The Start
                 </p>
                 <h2
@@ -119,7 +119,7 @@ export function EditorialSheet() {
               <div className="lg:col-span-7">
                 <div className="rounded-[22px] border border-[#F0DDD4] bg-surface p-6 sm:p-8">
                   <div className="flex flex-col gap-3 border-b border-line pb-5 sm:flex-row sm:items-center sm:justify-between">
-                    <p className="font-mono text-[12px] font-semibold uppercase tracking-[0.14em] text-coral">
+                    <p className="font-mono text-[12px] font-semibold uppercase tracking-[0.14em] text-coral-ink">
                       Popular Starting Prices
                     </p>
 
@@ -203,7 +203,7 @@ export function EditorialSheet() {
                                 transition={{ duration: 0.16 }}
                                 className={`inline-block text-[13.5px] font-semibold tabular-nums ${
                                   isVipPricing
-                                    ? "text-coral group-hover:text-ink"
+                                    ? "text-coral-ink group-hover:text-ink"
                                     : "text-ink"
                                 }`}
                               >
@@ -235,7 +235,7 @@ export function EditorialSheet() {
                     key={item.label}
                     className="flex items-center justify-center gap-2.5 px-4 py-4 text-center sm:py-5"
                   >
-                    <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-peach text-coral">
+                    <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-peach text-coral-ink">
                       <Icon className="h-3.5 w-3.5" aria-hidden="true" />
                     </span>
                     <span className="text-[12px] font-medium text-ink/85">
@@ -256,7 +256,7 @@ export function EditorialSheet() {
             className="scroll-mt-24"
           >
             <div className="text-center">
-              <p className="font-mono text-[12px] font-semibold uppercase tracking-[0.16em] text-coral sm:text-[12px]">
+              <p className="font-mono text-[12px] font-semibold uppercase tracking-[0.16em] text-coral-ink sm:text-[12px]">
                 Kind Words
               </p>
               <h2
@@ -276,7 +276,7 @@ export function EditorialSheet() {
                   <div>
                     <span
                       aria-hidden="true"
-                      className="font-serif text-[2.75rem] leading-none text-coral/55"
+                      className="font-serif text-[2.75rem] leading-none text-coral-ink/55"
                     >
                       &ldquo;
                     </span>
@@ -308,7 +308,7 @@ export function EditorialSheet() {
           >
             <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
               <div className="lg:col-span-5">
-                <p className="font-mono text-[12px] font-semibold uppercase tracking-[0.16em] text-coral sm:text-[12px]">
+                <p className="font-mono text-[12px] font-semibold uppercase tracking-[0.16em] text-coral-ink sm:text-[12px]">
                   Good To Know
                 </p>
                 <h2
@@ -330,7 +330,7 @@ export function EditorialSheet() {
                 <button
                   type="button"
                   onClick={() => setExpandAllFaqs((prev) => !prev)}
-                  className="mt-6 inline-flex items-center justify-center rounded-full border border-ink/25 px-5 py-2 text-[12px] font-semibold text-ink transition-colors hover:border-coral hover:text-coral"
+                  className="mt-6 inline-flex items-center justify-center rounded-full border border-ink/25 px-5 py-2 text-[12px] font-semibold text-ink transition-colors hover:border-coral hover:text-coral-ink"
                 >
                   {expandAllFaqs ? "Show Fewer FAQs" : "Read All FAQs"}
                 </button>
@@ -421,7 +421,7 @@ export function EditorialSheet() {
           >
             <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
               <div className="lg:col-span-5">
-                <p className="font-mono text-[12px] font-semibold uppercase tracking-[0.16em] text-coral sm:text-[12px]">
+                <p className="font-mono text-[12px] font-semibold uppercase tracking-[0.16em] text-coral-ink sm:text-[12px]">
                   Come By Solene
                 </p>
                 <h2
@@ -461,9 +461,9 @@ export function EditorialSheet() {
               {[
                 {
                   icon: MapPin,
-                  label: "Visit the Studio",
-                  value: "7140 E. Camelback Rd, Suite 180",
-                  sub: "Scottsdale, AZ 85251",
+                  label: "Two Studios",
+                  value: BRAND.address,
+                  sub: BRAND.secondaryAddress,
                 },
                 {
                   icon: Phone,
@@ -493,7 +493,7 @@ export function EditorialSheet() {
                     <span className="inline-flex h-8 w-8 items-center justify-center rounded-[9px] bg-coral text-pure shadow-sm">
                       <Icon className="h-4 w-4" aria-hidden="true" />
                     </span>
-                    <p className="mt-4 font-mono text-[12px] font-semibold uppercase tracking-[0.14em] text-coral">
+                    <p className="mt-4 font-mono text-[12px] font-semibold uppercase tracking-[0.14em] text-coral-ink">
                       {card.label}
                     </p>
                     <p className="mt-1 text-[12px] font-semibold leading-snug tracking-[-0.015em] text-ink">
