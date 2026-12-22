@@ -659,7 +659,7 @@ export const PRACTITIONERS: Practitioner[] = [
     credentials: "MSN, FNP-C",
     role: "Lead Aesthetic Nurse Practitioner",
     location: "Scottsdale",
-    bio: "Renowned for soft, movement-preserving micro-dosing and gentle technique—helping first-time guests feel genuinely heard, relaxed, and never overdone.",
+    bio: "Renowned for soft, movement-preserving micro-dosing and gentle technique, helping first-time guests feel genuinely heard, relaxed, and never overdone.",
     education: "Johns Hopkins Nursing · 11 Yrs Aesthetics",
     specialties: ["Micro-Neuromodulators", "Lip Harmony", "PRF Under-Eye"],
     image: MEDIA.practitioner2,

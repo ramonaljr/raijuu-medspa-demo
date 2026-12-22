@@ -1,13 +1,8 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
-import {
-  AnimatePresence,
-  motion,
-  useScroll,
-  useTransform,
-} from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import {
   Clock,
   FileText,
@@ -27,12 +22,9 @@ import {
   GUEST_REVIEWS,
   MEDIA,
   POPULAR_PRICES,
-  PRACTITIONERS,
 } from "@/lib/solene-data";
-import {
-  BlossomMark,
-  useSafeReducedMotion,
-} from "@/components/premium/premium-shell";
+import { TeamPortraits } from "@/components/premium/team-portraits";
+import { useSafeReducedMotion } from "@/components/premium/premium-shell";
 
 const ASSURANCE_ITEMS = [
   { icon: ShieldCheck, label: "Qualified practitioners" },
@@ -42,39 +34,12 @@ const ASSURANCE_ITEMS = [
   { icon: Heart, label: "Aftercare follow-up" },
 ] as const;
 
-const MOSAIC = {
-  hidden: {},
-  shown: { transition: { staggerChildren: 0.055 } },
-};
-const TILE = {
-  hidden: { opacity: 0, scale: 0.86 },
-  shown: {
-    opacity: 1,
-    scale: 1,
-    transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] as const },
-  },
-};
-
 export function EditorialSheet() {
   const reducedMotion = useSafeReducedMotion();
-  const mosaicRef = useRef<HTMLDivElement | null>(null);
   const [isVipPricing, setIsVipPricing] = useState(false);
-  const [showTeamBios, setShowTeamBios] = useState(false);
   const [openFaqId, setOpenFaqId] = useState<string>("");
   const [expandAllFaqs, setExpandAllFaqs] = useState(false);
 
-  const { scrollYProgress } = useScroll({
-    target: mosaicRef,
-    offset: ["start end", "end start"],
-  });
-
-  // Gentle counter-parallax on the two dark evergreen role pills (anchored cleanly off-face)
-  const topPillX = useTransform(scrollYProgress, [0, 1], [-5, 4]);
-  const topPillY = useTransform(scrollYProgress, [0, 1], [6, -6]);
-  const botPillX = useTransform(scrollYProgress, [0, 1], [5, -4]);
-  const botPillY = useTransform(scrollYProgress, [0, 1], [-6, 6]);
-
-  const [claire, maya, elena] = PRACTITIONERS;
   const visibleReviews = GUEST_REVIEWS.slice(0, 3);
   const visibleFaqs = expandAllFaqs ? FAQS : FAQS.slice(0, 4);
 
@@ -108,188 +73,7 @@ export function EditorialSheet() {
               commitment to helping you make informed choices.
             </p>
 
-            {/* Signature 5x3 Soft Blush Checkerboard Mosaic */}
-            <div
-              ref={mosaicRef}
-              className="relative mx-auto mt-11 max-w-[680px]"
-            >
-              <motion.div
-                variants={MOSAIC}
-                initial="hidden"
-                whileInView="shown"
-                viewport={{ once: true, amount: 0.3 }}
-                className="grid grid-cols-3 gap-2.5 sm:grid-cols-5 sm:gap-3">
-                {/* ROW 1 */}
-                <motion.div variants={TILE} className="hidden aspect-square rounded-[18px] bg-surface sm:block" aria-hidden="true" />
-                <motion.div variants={TILE} className="aspect-square rounded-[18px] bg-surface" aria-hidden="true" />
-                {/* Top Center: Dr. Claire Bennett */}
-                <motion.div variants={TILE} className="relative aspect-square">
-                  <button
-                    type="button"
-                    onClick={() => setShowTeamBios((prev) => !prev)}
-                    aria-label={claire ? `${claire.name}, ${claire.role}` : "Medical Director"}
-                    className="group relative h-full w-full overflow-hidden rounded-[18px] bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-coral"
-                  >
-                    <img
-                      src={MEDIA.practitioner1}
-                      alt={claire ? `${claire.name}, ${claire.role}` : "Medical Director"}
-                      loading="lazy"
-                      className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.05]"
-                    />
-                  </button>
-                  {/* Floating dark evergreen pill tag — anchored left over blush tile */}
-                  <motion.span
-                    style={
-                      reducedMotion
-                        ? undefined
-                        : { x: topPillX, y: topPillY }
-                    }
-                    className="pointer-events-none absolute right-[calc(100%-10px)] top-1/2 z-20 hidden -translate-y-1/2 whitespace-nowrap rounded-full bg-evergreen px-3.5 py-1.5 text-[12px] font-medium text-pure shadow-[0_12px_28px_-10px_rgba(6,35,31,0.5)] sm:inline-flex"
-                  >
-                    Medical Director
-                  </motion.span>
-                </motion.div>
-                <motion.div variants={TILE} className="aspect-square rounded-[18px] bg-surface" aria-hidden="true" />
-                <motion.div variants={TILE} className="hidden aspect-square rounded-[18px] bg-surface sm:block" aria-hidden="true" />
-
-                {/* ROW 2 */}
-                <motion.div variants={TILE} className="hidden aspect-square rounded-[18px] bg-surface sm:block" aria-hidden="true" />
-                {/* Middle Left: Maya Laurent */}
-                <button
-                  type="button"
-                  onClick={() => setShowTeamBios((prev) => !prev)}
-                  aria-label={maya ? `${maya.name}, ${maya.role}` : "Lead Aesthetic NP"}
-                  className="group relative aspect-square overflow-hidden rounded-[18px] bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-coral"
-                >
-                  <img
-                    src={MEDIA.practitioner2}
-                    alt={maya ? `${maya.name}, ${maya.role}` : "Lead Aesthetic Nurse Practitioner"}
-                    loading="lazy"
-                    className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.05]"
-                  />
-                </button>
-                {/* Center: Deep Evergreen #06231F Coral Blossom Tile */}
-                <motion.div variants={TILE} className="flex aspect-square items-center justify-center rounded-[18px] bg-evergreen shadow-[0_18px_40px_-18px_rgba(6,35,31,0.55)]">
-                  <BlossomMark
-                    className="h-11 w-11 sm:h-13 sm:w-13"
-                    petalColor="#F2583B"
-                    coreColor="#FCEAE2"
-                  />
-                </motion.div>
-                {/* Middle Right: Clinical suite / aesthetic practitioner */}
-                <button
-                  type="button"
-                  onClick={() => setShowTeamBios((prev) => !prev)}
-                  aria-label="Solene treatment suite"
-                  className="group relative aspect-square overflow-hidden rounded-[18px] bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-coral"
-                >
-                  <img
-                    src={MEDIA.treatFacial}
-                    alt="Calm Solene Aesthetics clinical facial care"
-                    loading="lazy"
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.05]"
-                  />
-                </button>
-                <motion.div variants={TILE} className="hidden aspect-square rounded-[18px] bg-surface sm:block" aria-hidden="true" />
-
-                {/* ROW 3 */}
-                <motion.div variants={TILE} className="hidden aspect-square rounded-[18px] bg-surface sm:block" aria-hidden="true" />
-                <motion.div variants={TILE} className="aspect-square rounded-[18px] bg-surface" aria-hidden="true" />
-                {/* Bottom Center: Elena Chen */}
-                <motion.div variants={TILE} className="relative aspect-square">
-                  <button
-                    type="button"
-                    onClick={() => setShowTeamBios((prev) => !prev)}
-                    aria-label={elena ? `${elena.name}, ${elena.role}` : "Lead Aesthetician"}
-                    className="group relative h-full w-full overflow-hidden rounded-[18px] bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-coral"
-                  >
-                    <img
-                      src={MEDIA.practitioner3}
-                      alt={elena ? `${elena.name}, ${elena.role}` : "Lead Aesthetician"}
-                      loading="lazy"
-                      className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.05]"
-                    />
-                  </button>
-                  {/* Floating dark evergreen pill tag — anchored right over blush tile */}
-                  <motion.span
-                    style={
-                      reducedMotion
-                        ? undefined
-                        : { x: botPillX, y: botPillY }
-                    }
-                    className="pointer-events-none absolute left-[calc(100%-10px)] top-1/2 z-20 hidden -translate-y-1/2 whitespace-nowrap rounded-full bg-evergreen px-3.5 py-1.5 text-[12px] font-medium text-pure shadow-[0_12px_28px_-10px_rgba(6,35,31,0.5)] sm:inline-flex"
-                  >
-                    Lead Aesthetician
-                  </motion.span>
-                </motion.div>
-                <motion.div variants={TILE} className="aspect-square rounded-[18px] bg-surface" aria-hidden="true" />
-                <motion.div variants={TILE} className="hidden aspect-square rounded-[18px] bg-surface sm:block" aria-hidden="true" />
-              </motion.div>
-
-              {/* Mobile role chips */}
-              <div className="mt-4 flex justify-center gap-2 sm:hidden">
-                <span className="rounded-full bg-evergreen px-3 py-1 text-[12px] font-medium text-pure">
-                  Medical Director
-                </span>
-                <span className="rounded-full bg-evergreen px-3 py-1 text-[12px] font-medium text-pure">
-                  Lead Aesthetician
-                </span>
-              </div>
-            </div>
-
-            <div className="mt-8 flex justify-center">
-              <button
-                type="button"
-                onClick={() => setShowTeamBios((prev) => !prev)}
-                className="inline-flex items-center justify-center rounded-full bg-evergreen px-6 py-2.5 text-[12.5px] font-semibold text-pure transition-colors hover:bg-evergreen-elevated"
-              >
-                {showTeamBios ? "Hide Team Bios" : "Meet the Team"}
-              </button>
-            </div>
-
-            {/* Expandable Practitioner Bio Drawer */}
-            <AnimatePresence initial={false}>
-              {showTeamBios && (
-                <motion.div
-                  initial={reducedMotion ? { opacity: 1 } : { opacity: 0, height: 0 }}
-                  animate={{ opacity: 1, height: "auto" }}
-                  exit={reducedMotion ? { opacity: 0 } : { opacity: 0, height: 0 }}
-                  transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                  className="overflow-hidden"
-                >
-                  <div className="mt-8 grid gap-4 text-left md:grid-cols-3">
-                    {PRACTITIONERS.map((p) => (
-                      <article
-                        key={p.id}
-                        className="rounded-[20px] border border-line bg-surface p-5"
-                      >
-                        <div className="flex items-center gap-3">
-                          <img
-                            src={p.image}
-                            alt={p.name}
-                            className="h-12 w-12 rounded-full object-cover object-top"
-                          />
-                          <div>
-                            <h3 className="text-[14.5px] font-semibold text-ink">
-                              {p.name}
-                            </h3>
-                            <p className="text-[12px] font-medium text-coral">
-                              {p.credentials} · {p.location}
-                            </p>
-                          </div>
-                        </div>
-                        <p className="mt-3 text-[12.5px] leading-[1.55] text-muted-ink">
-                          {p.bio}
-                        </p>
-                        <p className="mt-2.5 font-mono text-[12px] text-ink/60">
-                          {p.education}
-                        </p>
-                      </article>
-                    ))}
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
+            <TeamPortraits />
           </section>
 
           {/* -------------------------------------------------------------- */}
