@@ -21,6 +21,7 @@ import {
   X,
 } from "lucide-react";
 import { MEDIA, SKIN_CASES, type SkinJourneyCase } from "@/lib/solene-data";
+import { CasePanels } from "@/components/premium/case-panels";
 import { useSafeReducedMotion } from "@/components/premium/premium-shell";
 
 const EXPERIENCE_ROWS = [
@@ -202,66 +203,14 @@ export function ExperienceResults() {
                 Every person is different, and outcomes vary.
               </p>
             </div>
-
-            <div className="shrink-0">
-              <button
-                type="button"
-                onClick={() =>
-                  setSelectedCaseId((prev) => prev ?? SKIN_CASES[0].id)
-                }
-                className="inline-flex items-center justify-center rounded-full bg-coral px-6 py-2.5 text-[13px] font-semibold text-pure shadow-[0_10px_24px_-10px_rgba(242,88,59,0.75)] transition-colors hover:bg-coral-hover"
-              >
-                View Results
-              </button>
-            </div>
           </div>
 
-          {/* 4 Clean Vertical Portrait Case Cards (ZERO CSS filters / sliders) */}
-          <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {SKIN_CASES.map((item) => {
-              const isSelected = selectedCaseId === item.id;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() =>
-                    setSelectedCaseId((prev) =>
-                      prev === item.id ? null : item.id
-                    )
-                  }
-                  aria-expanded={isSelected}
-                  className="group flex flex-col text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-coral"
-                >
-                  <div
-                    className={`relative aspect-[3/4] w-full overflow-hidden rounded-[20px] bg-evergreen-elevated transition-all duration-300 ${
-                      isSelected
-                        ? "ring-2 ring-coral ring-offset-2 ring-offset-evergreen"
-                        : "ring-1 ring-white/10 group-hover:ring-white/30"
-                    }`}
-                  >
-                    <img
-                      src={item.image}
-                      alt={`${item.badge} — ${item.title} editorial skincare portrait`}
-                      loading="lazy"
-                      className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
-                    />
-                    <span className="absolute left-3 top-3 inline-flex items-center rounded-full bg-pure/92 px-2.5 py-1 text-[12px] font-semibold text-ink shadow-sm backdrop-blur-sm">
-                      {item.badge}
-                    </span>
-                  </div>
-
-                  <div className="mt-3.5 px-0.5">
-                    <h3 className="text-[15.5px] font-semibold tracking-[-0.015em] text-pure transition-colors group-hover:text-peach">
-                      {item.title}
-                    </h3>
-                    <p className="mt-1 text-[12px] leading-[1.45] text-muted-inverse">
-                      {item.summary}
-                    </p>
-                  </div>
-                </button>
-              );
-            })}
-          </div>
+          <CasePanels
+            openPlanId={selectedCaseId}
+            onOpenPlan={(id) =>
+              setSelectedCaseId((prev) => (prev === id ? null : id))
+            }
+          />
 
           {/* Expandable Evergreen Protocol Breakdown Panel */}
           <AnimatePresence initial={false}>
