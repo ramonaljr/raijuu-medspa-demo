@@ -86,7 +86,7 @@ export function ExperienceResults() {
             <div className="mx-auto grid max-w-[1060px] items-center gap-12 lg:grid-cols-12 lg:gap-14">
               {/* Left: 4 Gentle Ritual Rows */}
               <div className="lg:col-span-6">
-                <p className="font-mono text-[12px] font-semibold uppercase tracking-[0.16em] text-coral sm:text-[12px]">
+                <p className="font-mono text-[12px] font-semibold uppercase tracking-[0.16em] text-coral-ink sm:text-[12px]">
                   The Solene Experience
                 </p>
                 <h2
@@ -112,7 +112,7 @@ export function ExperienceResults() {
                         key={row.title}
                         className="flex items-start gap-4 py-4 first:pt-2 last:pb-0"
                       >
-                        <span className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[11px] bg-peach text-coral">
+                        <span className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[11px] bg-peach text-coral-ink">
                           <Icon className="h-4 w-4 stroke-[1.9]" aria-hidden="true" />
                         </span>
                         <div>
@@ -147,7 +147,7 @@ export function ExperienceResults() {
                     style={reducedMotion ? undefined : { y: cardFloatY }}
                     className="relative z-10 -mt-12 mx-4 rounded-[18px] border border-white/80 bg-pure/92 p-4 shadow-[0_20px_48px_-18px_rgba(6,35,31,0.28)] backdrop-blur-md sm:absolute sm:bottom-5 sm:left-5 sm:right-auto sm:mx-0 sm:mt-0 sm:w-[270px] sm:p-5"
                   >
-                    <p className="font-mono text-[12px] font-semibold uppercase tracking-[0.14em] text-coral">
+                    <p className="font-mono text-[12px] font-semibold uppercase tracking-[0.14em] text-coral-ink">
                       Every visit includes
                     </p>
                     <ul className="mt-3 space-y-2">
@@ -161,7 +161,7 @@ export function ExperienceResults() {
                           className="flex items-center gap-2 text-[12.5px] font-medium text-ink/85"
                         >
                           <CheckCircle2
-                            className="h-3.5 w-3.5 shrink-0 text-coral"
+                            className="h-3.5 w-3.5 shrink-0 text-coral-ink"
                             aria-hidden="true"
                           />
                           {item}
@@ -186,7 +186,7 @@ export function ExperienceResults() {
           {/* Top Split Header */}
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <div className="max-w-xl">
-              <p className="font-mono text-[12px] font-semibold uppercase tracking-[0.16em] text-coral sm:text-[12px]">
+              <p className="font-mono text-[12px] font-semibold uppercase tracking-[0.16em] text-coral-light sm:text-[12px]">
                 Real People. Personal Journeys.
               </p>
               <h2
@@ -235,7 +235,7 @@ export function ExperienceResults() {
                   <div className="flex flex-wrap items-start justify-between gap-4 border-b border-white/10 pb-5">
                     <div>
                       <span className="inline-flex items-center gap-1.5 rounded-full bg-coral/20 px-3 py-1 font-mono text-[12px] font-semibold uppercase tracking-[0.14em] text-peach">
-                        <Sparkles className="h-3 w-3 text-coral" aria-hidden="true" />
+                        <Sparkles className="h-3 w-3 text-coral-light" aria-hidden="true" />
                         {selectedCase.badge} · Clinical Protocol Breakdown
                       </span>
                       <h3 className="mt-2.5 text-2xl font-medium tracking-[-0.025em] text-pure sm:text-[1.75rem]">
@@ -255,7 +255,7 @@ export function ExperienceResults() {
 
                   <div className="mt-6 grid gap-6 lg:grid-cols-12">
                     <div className="lg:col-span-5">
-                      <p className="font-mono text-[12px] font-semibold uppercase tracking-[0.14em] text-coral">
+                      <p className="font-mono text-[12px] font-semibold uppercase tracking-[0.14em] text-coral-light">
                         Clinical Goal
                       </p>
                       <p className="mt-2 text-[14px] leading-[1.65] text-pure/88">
@@ -265,7 +265,7 @@ export function ExperienceResults() {
                       <div className="mt-5 grid grid-cols-2 gap-3">
                         <div className="rounded-[14px] border border-white/10 bg-evergreen-card p-3.5">
                           <p className="inline-flex items-center gap-1.5 font-mono text-[12px] uppercase tracking-[0.12em] text-muted-inverse">
-                            <CalendarClock className="h-3 w-3 text-coral" aria-hidden="true" />
+                            <CalendarClock className="h-3 w-3 text-coral-light" aria-hidden="true" />
                             Sessions
                           </p>
                           <p className="mt-1 text-[13px] font-medium text-pure">
@@ -285,7 +285,7 @@ export function ExperienceResults() {
 
                     <div className="flex flex-col justify-between lg:col-span-7 lg:pl-4">
                       <div>
-                        <p className="font-mono text-[12px] font-semibold uppercase tracking-[0.14em] text-coral">
+                        <p className="font-mono text-[12px] font-semibold uppercase tracking-[0.14em] text-coral-light">
                           Step-by-Step Care Plan
                         </p>
                         <ul className="mt-3 space-y-2.5">
@@ -294,7 +294,7 @@ export function ExperienceResults() {
                               key={step}
                               className="flex items-start gap-2.5 rounded-[14px] border border-white/8 bg-evergreen-card/80 px-4 py-3 text-[13.5px] text-pure/90"
                             >
-                              <span className="mt-0.5 inline-flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-full bg-coral/25 text-coral">
+                              <span className="mt-0.5 inline-flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-full bg-coral/25 text-coral-light">
                                 <Check className="h-3 w-3 stroke-[2.5]" aria-hidden="true" />
                               </span>
                               <span>{step}</span>

@@ -10,8 +10,11 @@
   --color-line: #eaded7;
   --color-line-strong: #d9cac2;
 
-  --color-coral: #f2583b;
-  --color-coral-hover: #dd482c;
+  --color-coral: #cf3f24;
+  --color-coral-hover: #b83419;
+  /* Small coral text: ink on light surfaces, light on evergreen */
+  --color-coral-ink: #a83519;
+  --color-coral-light: #ff8a72;
   --color-coral-soft: #fceae2;
   --color-peach: #fceae2;
   --color-peach-blush: #f9d8cb;
@@ -46,17 +49,17 @@
   }
 
   ::selection {
-    background-color: #f2583b;
+    background-color: #cf3f24;
     color: #ffffff;
   }
 }
 
-/* Signature Elunora sun-washed coral opening gradient seamlessly landing in #F2583B */
+/* Signature Elunora sun-washed coral opening gradient seamlessly landing in the section coral */
 .solene-hero-gradient {
   background:
     radial-gradient(62% 58% at 14% 4%, rgba(255, 224, 206, 0.92) 0%, rgba(246, 134, 102, 0.36) 44%, rgba(242, 88, 59, 0) 76%),
     radial-gradient(54% 46% at 88% 8%, rgba(255, 240, 232, 0.72) 0%, rgba(250, 174, 146, 0.25) 42%, rgba(242, 88, 59, 0) 74%),
-    linear-gradient(180deg, #f68e6c 0%, #f36547 42%, #f2583b 100%);
+    linear-gradient(180deg, #f68e6c 0%, #f36547 42%, #f2583b 84%, #cf3f24 100%);
 }
 
 /* Subtle architectural grid overlay for deep evergreen surfaces (CRM & Footer) */

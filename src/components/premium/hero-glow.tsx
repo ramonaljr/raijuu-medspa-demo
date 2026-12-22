@@ -222,7 +222,7 @@ export function HeroGlow() {
                   style={reducedMotion ? undefined : { y: bottomPillY }}
                   className="absolute -bottom-3 right-2 z-20 max-w-[220px] rounded-[18px] border border-white/80 bg-pure/88 p-3.5 shadow-[0_18px_40px_-16px_rgba(6,35,31,0.3)] backdrop-blur-md sm:-right-3 sm:bottom-5 sm:p-4"
                 >
-                  <p className="text-[12px] font-medium text-coral">
+                  <p className="text-[12px] font-medium text-coral-ink">
                     Your first visit
                   </p>
                   <p className="mt-0.5 text-[14px] font-semibold tracking-[-0.015em] text-ink">
@@ -247,7 +247,7 @@ export function HeroGlow() {
           {repeatedMarquee.map((label, idx) => (
             <span
               key={`${label}-${idx}`}
-              className="inline-flex shrink-0 items-center gap-9 whitespace-nowrap text-[1.15rem] font-normal tracking-[-0.02em] text-pure/95 sm:gap-12 sm:text-[1.4rem]"
+              className="inline-flex shrink-0 items-center gap-9 whitespace-nowrap text-[1.15rem] font-normal tracking-[-0.02em] text-pure sm:gap-12 sm:text-[1.4rem]"
             >
               <span>{label}</span>
               <span className="text-[1rem] text-pure/70" aria-hidden="true">
@@ -267,7 +267,7 @@ export function HeroGlow() {
         <div className="mx-auto max-w-[1160px] px-5 sm:px-8 lg:px-10">
           <div className="grid items-start gap-8 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-6">
-              <p className="font-mono text-[12px] font-semibold uppercase tracking-[0.16em] text-pure/80 sm:text-[12px]">
+              <p className="font-mono text-[12px] font-semibold uppercase tracking-[0.16em] text-pure sm:text-[12px]">
                 Welcome to Solene
               </p>
               <h2
@@ -281,7 +281,7 @@ export function HeroGlow() {
             </div>
 
             <div className="lg:col-span-5 lg:col-start-8 lg:pt-6">
-              <p className="text-[14.5px] leading-[1.68] text-pure/90 sm:text-[15.5px]">
+              <p className="text-[14.5px] leading-[1.68] text-pure sm:text-[15.5px]">
                 At Solene, great aesthetic care starts with listening. We take
                 time to understand your skin, your preferences and what feeling
                 your best means to you. Then we create a thoughtful plan, never
@@ -308,7 +308,7 @@ export function HeroGlow() {
                     />
                   )}
                 </p>
-                <p className="mt-3.5 max-w-[190px] text-[12px] leading-[1.5] text-pure/82 sm:text-[12.5px]">
+                <p className="mt-3.5 max-w-[190px] text-[12px] leading-[1.5] text-pure sm:text-[12.5px]">
                   {stat.label}
                 </p>
               </div>

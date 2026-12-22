@@ -12,6 +12,12 @@ import {
   UserRound,
 } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import {
+  StepHeading,
+  StepPrompt,
+  focusFirstInvalid,
+  useStepGuide,
+} from "@/components/funnel/step-guide";
 import { NextSteps } from "@/components/crm/next-steps";
 import { CRM_LOOK } from "@/components/funnel/crm-dashboard";
 import {
@@ -56,6 +62,8 @@ export function FunnelFlow({
     return match ? match.value : FUNNEL_GOAL_OPTIONS[0].value;
   }, [initialGoal]);
 
+  const guide = useStepGuide();
+  const { pick } = guide;
   const [step, setStep] = useState(0);
   const [goal, setGoal] = useState(normalizedGoal);
   const [experience, setExperience] = useState<string>(
@@ -87,14 +95,16 @@ export function FunnelFlow({
       FUNNEL_GOAL_OPTIONS.some((o) => o.value === initialGoal)
     ) {
       setGoal(initialGoal);
+      pick("goal");
     }
-  }, [initialGoal]);
+  }, [initialGoal, pick]);
 
   useEffect(() => {
     if (initialVip) {
       setPlanPreference("vip-glow");
+      pick("plan");
     }
-  }, [initialVip]);
+  }, [initialVip, pick]);
 
   const reducedMotion = mounted && Boolean(rawReducedMotion);
 
@@ -137,6 +147,7 @@ export function FunnelFlow({
       setError(
         "Please add your first name, a valid email, and mobile number (or click Prefill sample guest).",
       );
+      focusFirstInvalid(event.currentTarget);
       return;
     }
 
@@ -186,11 +197,18 @@ export function FunnelFlow({
     onSlotBooked(submittedLeadId, label, bookedSms);
   }
 
+  const invalid = {
+    name: Boolean(error) && !firstName.trim(),
+    email: Boolean(error) && !email.trim().includes("@"),
+    phone: Boolean(error) && !phone.trim(),
+  };
+
   function handleReset() {
     setSubmittedLeadId(null);
     setSelectedSlotId(null);
     setStep(0);
     setError("");
+    guide.reset();
   }
 
   /* ------------------------------------------------------------------------ */
@@ -211,21 +229,19 @@ export function FunnelFlow({
             <div className="flex flex-wrap items-center justify-between gap-3">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-evergreen px-3 py-1 text-[12px] font-semibold text-peach">
                 <CheckCircle2
-                  className="h-3.5 w-3.5 text-[#b23a20]"
+                  className="h-3.5 w-3.5 text-[#a83519]"
                   aria-hidden="true"
                 />
                 Sent to the CRM
               </span>
-              <span className="rounded-full border border-evergreen/15 bg-pure/80 px-3 py-1 text-[12px] font-semibold text-evergreen">
-                Fit Score {scoreResult.score} / 99 · {scoreResult.tier}
-              </span>
             </div>
 
-            <h2 className="mt-5 font-medium tracking-[-0.035em] text-4xl leading-[1.08] text-evergreen sm:text-5xl">
+            <StepHeading ready={guide.ready} className="mt-5 font-medium tracking-[-0.035em] text-4xl leading-[1.08] text-evergreen sm:text-5xl">
               Your {scoreResult.goalLabel} plan is ready, {firstName.trim()}.
-            </h2>
+            </StepHeading>
             <p className="mt-3 max-w-xl text-sm leading-relaxed text-evergreen/75">
-              {scoreResult.summaryNote}
+              We matched it with the {scoreResult.planLabel} option. Your first
+              visit is a {scoreResult.recommendedConsultDuration}.
             </p>
 
             <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -236,8 +252,8 @@ export function FunnelFlow({
                 </p>
               </div>
               <div className="rounded-2xl border border-coral/25 bg-pure p-3.5">
-                <p className="text-[12px] text-[#b23a20]">VIP Savings</p>
-                <p className="mt-1 font-medium tracking-[-0.035em] text-2xl text-[#b23a20] tabular-nums">
+                <p className="text-[12px] text-[#a83519]">VIP Savings</p>
+                <p className="mt-1 font-medium tracking-[-0.035em] text-2xl text-[#a83519] tabular-nums">
                   ${scoreResult.estimatedVipSavings.toLocaleString()}
                 </p>
               </div>
@@ -276,9 +292,9 @@ export function FunnelFlow({
 
           {/* 1:1 Consult Slot Picker */}
           <div className="flex flex-col rounded-3xl border border-line bg-pure p-6 sm:p-7 lg:col-span-5">
-            <div className="flex items-center gap-2 text-[#b23a20]">
+            <div className="flex items-center gap-2 text-[#a83519]">
               <CalendarCheck2
-                className="h-4 w-4 text-[#b23a20]"
+                className="h-4 w-4 text-[#a83519]"
                 aria-hidden="true"
               />
               <span className="text-[12px] font-semibold ">
@@ -289,10 +305,8 @@ export function FunnelFlow({
               {scoreResult.recommendedConsultDuration}
             </h3>
             <p className="mt-1.5 text-xs leading-relaxed text-muted-ink">
-              Picking a time instantly promotes your card from{" "}
-              <span className="text-[#b23a20]">Consult Scored</span> to{" "}
-              <span className="text-[#b23a20]">Consult Booked</span> inside the
-              CRM tab.
+              Choose the time that suits you. You can then see the booking land
+              in the CRM tab.
             </p>
 
             <div className="mt-5 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-1">
@@ -301,11 +315,11 @@ export function FunnelFlow({
                 return (
                   <button
                     key={slot.id}
-                    type="button"
+                    type="button" aria-pressed={isSelected}
                     onClick={() => handleBookSlot(slot.id)}
                     className={`flex items-center justify-between gap-3 rounded-2xl border px-4 py-3 text-left transition-all ${
                       isSelected
-                        ? "border-coral bg-coral text-ink shadow-lg shadow-coral/25"
+                        ? "border-coral bg-coral text-pure shadow-lg shadow-coral/25"
                         : "border-line bg-stone text-ink hover:border-coral hover:bg-stone"
                     }`}
                   >
@@ -315,7 +329,7 @@ export function FunnelFlow({
                       </p>
                       <p
                         className={`mt-0.5 text-xs ${
-                          isSelected ? "text-muted-ink" : "text-muted-ink"
+                          isSelected ? "text-pure" : "text-muted-ink"
                         }`}
                       >
                         {slot.provider}
@@ -325,7 +339,7 @@ export function FunnelFlow({
                       className={`inline-flex shrink-0 items-center rounded-full px-2.5 py-1 text-[12px] font-semibold ${
                         isSelected
                           ? "bg-pure text-evergreen"
-                          : "bg-white/10 text-[#b23a20]"
+                          : "bg-white/10 text-[#a83519]"
                       }`}
                     >
                       {isSelected ? "Held" : "Hold"}
@@ -336,12 +350,12 @@ export function FunnelFlow({
             </div>
 
             {selectedSlot && (
-              <div className="mt-4 rounded-2xl border border-coral/35 bg-peach px-4 py-3 text-xs text-[#b23a20]">
+              <div className="mt-4 rounded-2xl border border-coral/35 bg-peach px-4 py-3 text-xs text-[#a83519]">
                 Slot held for{" "}
                 <strong className="text-ink">
                   {selectedSlot.date} at {selectedSlot.time}
                 </strong>
-                . The CRM is up to date.
+                .
               </div>
             )}
           </div>
@@ -369,15 +383,15 @@ export function FunnelFlow({
               return (
                 <button
                   key={item.id}
-                  type="button"
+                  type="button" aria-current={active ? "step" : undefined}
                   onClick={() => {
                     if (idx <= step) setStep(idx);
                   }}
                   className={`inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-medium transition-colors ${
                     active
-                      ? "border-coral bg-coral text-ink"
+                      ? "border-coral bg-coral text-pure"
                       : complete
-                        ? "border-coral bg-peach text-[#b23a20] hover:bg-peach"
+                        ? "border-coral bg-peach text-[#a83519] hover:bg-peach"
                         : "border-line bg-stone text-muted-ink"
                   }`}
                 >
@@ -402,20 +416,20 @@ export function FunnelFlow({
               transition={{ duration: 0.25 }}
               className="mt-6"
             >
-              <p className="text-[12px] text-[#b23a20]">
+              <p className="text-[12px] text-[#a83519]">
                 01 · Primary Skin Goal
               </p>
-              <h2 className="mt-2 font-medium tracking-[-0.035em] text-3xl text-ink sm:text-4xl">
+              <StepHeading ready={guide.ready} className="mt-2 font-medium tracking-[-0.035em] text-3xl text-ink sm:text-4xl">
                 What would feel most restorative for your skin?
-              </h2>
-              <div className="mt-6 grid gap-3 sm:grid-cols-2">
+              </StepHeading>
+              <div role="group" aria-label="Skin goal" className="mt-6 grid gap-3 sm:grid-cols-2">
                 {FUNNEL_GOAL_OPTIONS.map((opt) => {
-                  const selected = goal === opt.value;
+                  const selected = guide.picked("goal") && goal === opt.value;
                   return (
                     <button
                       key={opt.value}
-                      type="button"
-                      onClick={() => setGoal(opt.value)}
+                      type="button" aria-pressed={selected}
+                      onClick={() => { setGoal(opt.value); guide.pick("goal"); }}
                       className={`group rounded-2xl border p-4 text-left transition-all ${
                         selected
                           ? "border-coral bg-peach shadow-lg shadow-coral/10"
@@ -437,7 +451,7 @@ export function FunnelFlow({
                       <p className="mt-1.5 text-xs leading-relaxed text-muted-ink">
                         {opt.sublabel}
                       </p>
-                      <p className="mt-3 text-[12px] text-[#b23a20]">
+                      <p className="mt-3 text-[12px] text-[#a83519]">
                         Est. plan value ${opt.baseValue.toLocaleString()}
                       </p>
                     </button>
@@ -445,11 +459,13 @@ export function FunnelFlow({
                 })}
               </div>
 
+              <StepPrompt className="mt-5 text-[#a83519]">{guide.prompt}</StepPrompt>
+
               <div className="mt-7 flex justify-end">
                 <button
                   type="button"
-                  onClick={() => setStep(1)}
-                  className="inline-flex items-center gap-2 rounded-full bg-coral px-6 py-3 text-sm font-semibold text-ink transition-colors hover:bg-[#f76f55]"
+                  onClick={() => { if (guide.check({ goal: "a skin goal" })) setStep(1); }}
+                  className="inline-flex items-center gap-2 rounded-full bg-coral px-6 py-3 text-sm font-semibold text-pure transition-colors hover:bg-coral-hover"
                 >
                   Continue
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -467,20 +483,20 @@ export function FunnelFlow({
               transition={{ duration: 0.25 }}
               className="mt-6"
             >
-              <p className="text-[12px] text-[#b23a20]">
+              <p className="text-[12px] text-[#a83519]">
                 02 · Treatment Experience &amp; Pacing
               </p>
-              <h2 className="mt-2 font-medium tracking-[-0.035em] text-3xl text-ink sm:text-4xl">
+              <StepHeading ready={guide.ready} className="mt-2 font-medium tracking-[-0.035em] text-3xl text-ink sm:text-4xl">
                 How familiar are you with medical aesthetics?
-              </h2>
-              <div className="mt-6 grid gap-3">
+              </StepHeading>
+              <div role="group" aria-label="Experience" className="mt-6 grid gap-3">
                 {FUNNEL_EXPERIENCE_OPTIONS.map((opt) => {
-                  const selected = experience === opt.value;
+                  const selected = guide.picked("experience") && experience === opt.value;
                   return (
                     <button
                       key={opt.value}
-                      type="button"
-                      onClick={() => setExperience(opt.value)}
+                      type="button" aria-pressed={selected}
+                      onClick={() => { setExperience(opt.value); guide.pick("experience"); }}
                       className={`flex items-center justify-between gap-4 rounded-2xl border p-4 text-left transition-all ${
                         selected
                           ? "border-coral bg-peach"
@@ -509,14 +525,14 @@ export function FunnelFlow({
                 <p className="text-[12px] text-muted-ink">
                   Ideal Visit Timeline
                 </p>
-                <div className="mt-2.5 grid gap-2.5 sm:grid-cols-3">
+                <div role="group" aria-label="Visit timeline" className="mt-2.5 grid gap-2.5 sm:grid-cols-3">
                   {FUNNEL_TIMELINE_OPTIONS.map((opt) => {
-                    const selected = timeline === opt.value;
+                    const selected = guide.picked("timeline") && timeline === opt.value;
                     return (
                       <button
                         key={opt.value}
-                        type="button"
-                        onClick={() => setTimeline(opt.value)}
+                        type="button" aria-pressed={selected}
+                        onClick={() => { setTimeline(opt.value); guide.pick("timeline"); }}
                         className={`rounded-2xl border px-3.5 py-3 text-left transition-colors ${
                           selected
                             ? "border-peach bg-peach text-evergreen"
@@ -537,6 +553,8 @@ export function FunnelFlow({
                 </div>
               </div>
 
+              <StepPrompt className="mt-5 text-[#a83519]">{guide.prompt}</StepPrompt>
+
               <div className="mt-7 flex items-center justify-between gap-3">
                 <button
                   type="button"
@@ -547,8 +565,8 @@ export function FunnelFlow({
                 </button>
                 <button
                   type="button"
-                  onClick={() => setStep(2)}
-                  className="inline-flex items-center gap-2 rounded-full bg-coral px-6 py-3 text-sm font-semibold text-ink transition-colors hover:bg-[#f76f55]"
+                  onClick={() => { if (guide.check({ experience: "your experience", timeline: "a timeline" })) setStep(2); }}
+                  className="inline-flex items-center gap-2 rounded-full bg-coral px-6 py-3 text-sm font-semibold text-pure transition-colors hover:bg-coral-hover"
                 >
                   Continue
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -566,20 +584,20 @@ export function FunnelFlow({
               transition={{ duration: 0.25 }}
               className="mt-6"
             >
-              <p className="text-[12px] text-[#b23a20]">
+              <p className="text-[12px] text-[#a83519]">
                 03 · Membership / Budget Preference
               </p>
-              <h2 className="mt-2 font-medium tracking-[-0.035em] text-3xl text-ink sm:text-4xl">
+              <StepHeading ready={guide.ready} className="mt-2 font-medium tracking-[-0.035em] text-3xl text-ink sm:text-4xl">
                 How would you like to structure your visits?
-              </h2>
-              <div className="mt-6 grid gap-3">
+              </StepHeading>
+              <div role="group" aria-label="Plan" className="mt-6 grid gap-3">
                 {FUNNEL_PLAN_OPTIONS.map((opt) => {
-                  const selected = planPreference === opt.value;
+                  const selected = guide.picked("plan") && planPreference === opt.value;
                   return (
                     <button
                       key={opt.value}
-                      type="button"
-                      onClick={() => setPlanPreference(opt.value)}
+                      type="button" aria-pressed={selected}
+                      onClick={() => { setPlanPreference(opt.value); guide.pick("plan"); }}
                       className={`flex flex-wrap items-center justify-between gap-4 rounded-2xl border p-4 text-left transition-all ${
                         selected
                           ? "border-coral bg-peach"
@@ -596,7 +614,7 @@ export function FunnelFlow({
                       </div>
                       <div className="text-right">
                         {opt.monthlyEst > 0 ? (
-                          <p className="font-medium tracking-[-0.035em] text-xl text-[#b23a20] tabular-nums">
+                          <p className="font-medium tracking-[-0.035em] text-xl text-[#a83519] tabular-nums">
                             ${opt.monthlyEst}/mo
                           </p>
                         ) : (
@@ -605,7 +623,7 @@ export function FunnelFlow({
                           </p>
                         )}
                         {opt.vipDiscountPct > 0 && (
-                          <p className="text-[12px] text-[#b23a20]">
+                          <p className="text-[12px] text-[#a83519]">
                             Save ~{opt.vipDiscountPct}%
                           </p>
                         )}
@@ -614,6 +632,8 @@ export function FunnelFlow({
                   );
                 })}
               </div>
+
+              <StepPrompt className="mt-5 text-[#a83519]">{guide.prompt}</StepPrompt>
 
               <div className="mt-7 flex items-center justify-between gap-3">
                 <button
@@ -625,8 +645,8 @@ export function FunnelFlow({
                 </button>
                 <button
                   type="button"
-                  onClick={() => setStep(3)}
-                  className="inline-flex items-center gap-2 rounded-full bg-coral px-6 py-3 text-sm font-semibold text-ink transition-colors hover:bg-[#f76f55]"
+                  onClick={() => { if (guide.check({ plan: "how to structure your visits" })) setStep(3); }}
+                  className="inline-flex items-center gap-2 rounded-full bg-coral px-6 py-3 text-sm font-semibold text-pure transition-colors hover:bg-coral-hover"
                 >
                   Final Step
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -647,17 +667,17 @@ export function FunnelFlow({
             >
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
-                  <p className="text-[12px] text-[#b23a20]">
+                  <p className="text-[12px] text-[#a83519]">
                     04 · Guest Details
                   </p>
-                  <h2 className="mt-2 font-medium tracking-[-0.035em] text-3xl text-ink sm:text-4xl">
+                  <StepHeading ready={guide.ready} className="mt-2 font-medium tracking-[-0.035em] text-3xl text-ink sm:text-4xl">
                     Where should we send your plan preview?
-                  </h2>
+                  </StepHeading>
                 </div>
                 <button
                   type="button"
                   onClick={handlePrefillSample}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-coral bg-peach px-4 py-2 text-xs font-semibold text-[#b23a20] transition-colors hover:bg-peach hover:text-evergreen"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-coral bg-peach px-4 py-2 text-xs font-semibold text-[#a83519] transition-colors hover:bg-peach hover:text-evergreen"
                 >
                   <UserRound className="h-3.5 w-3.5" aria-hidden="true" />
                   Prefill sample guest
@@ -674,11 +694,13 @@ export function FunnelFlow({
                   </label>
                   <input
                     id="solene-fn"
+ aria-invalid={invalid.name}
+ aria-describedby={invalid.name ? "solene-error" : undefined}
                     type="text"
                     value={firstName}
                     onChange={(e) => setFirstName(e.target.value)}
                     placeholder="Elena"
-                    className="mt-1.5 w-full rounded-2xl border border-line bg-evergreen px-4 py-3 text-sm text-pure placeholder:text-white/30 outline-none transition-colors focus:border-coral"
+                    className="mt-1.5 w-full rounded-2xl border border-muted-ink/60 bg-pure px-4 py-3 text-sm text-ink placeholder:text-muted-ink outline-none transition-colors focus:border-evergreen focus:ring-2 focus:ring-evergreen/25 aria-invalid:border-[#a83519]"
                   />
                 </div>
                 <div>
@@ -694,7 +716,7 @@ export function FunnelFlow({
                     value={lastName}
                     onChange={(e) => setLastName(e.target.value)}
                     placeholder="Vance"
-                    className="mt-1.5 w-full rounded-2xl border border-line bg-evergreen px-4 py-3 text-sm text-pure placeholder:text-white/30 outline-none transition-colors focus:border-coral"
+                    className="mt-1.5 w-full rounded-2xl border border-muted-ink/60 bg-pure px-4 py-3 text-sm text-ink placeholder:text-muted-ink outline-none transition-colors focus:border-evergreen focus:ring-2 focus:ring-evergreen/25 aria-invalid:border-[#a83519]"
                   />
                 </div>
                 <div>
@@ -706,11 +728,13 @@ export function FunnelFlow({
                   </label>
                   <input
                     id="solene-email"
+ aria-invalid={invalid.email}
+ aria-describedby={invalid.email ? "solene-error" : undefined}
                     type="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="elena.vance@example.com"
-                    className="mt-1.5 w-full rounded-2xl border border-line bg-evergreen px-4 py-3 text-sm text-pure placeholder:text-white/30 outline-none transition-colors focus:border-coral"
+                    className="mt-1.5 w-full rounded-2xl border border-muted-ink/60 bg-pure px-4 py-3 text-sm text-ink placeholder:text-muted-ink outline-none transition-colors focus:border-evergreen focus:ring-2 focus:ring-evergreen/25 aria-invalid:border-[#a83519]"
                   />
                 </div>
                 <div>
@@ -722,29 +746,33 @@ export function FunnelFlow({
                   </label>
                   <input
                     id="solene-phone"
+ aria-invalid={invalid.phone}
+ aria-describedby={invalid.phone ? "solene-error" : undefined}
                     type="tel"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="(480) 555-0194"
-                    className="mt-1.5 w-full rounded-2xl border border-line bg-evergreen px-4 py-3 text-sm text-pure placeholder:text-white/30 outline-none transition-colors focus:border-coral"
+                    className="mt-1.5 w-full rounded-2xl border border-muted-ink/60 bg-pure px-4 py-3 text-sm text-ink placeholder:text-muted-ink outline-none transition-colors focus:border-evergreen focus:ring-2 focus:ring-evergreen/25 aria-invalid:border-[#a83519]"
                   />
                 </div>
               </div>
 
               {error && (
-                <p className="mt-4 rounded-xl border border-coral/45 bg-peach px-3.5 py-2.5 text-xs text-[#b23a20]">
+                <p id="solene-error" role="alert" className="mt-4 rounded-xl border border-coral/45 bg-peach px-3.5 py-2.5 text-xs text-[#a83519]">
                   {error}
                 </p>
               )}
 
               <p className="mt-4 flex items-center gap-2 text-[12px] text-muted-ink">
                 <ShieldCheck
-                  className="h-3.5 w-3.5 shrink-0 text-[#b23a20]"
+                  className="h-3.5 w-3.5 shrink-0 text-[#a83519]"
                   aria-hidden="true"
                 />
                 This is a demo. Sending it adds a sample lead to the CRM tab in
                 this browser.
               </p>
+
+              <StepPrompt className="mt-5 text-[#a83519]">{guide.prompt}</StepPrompt>
 
               <div className="mt-7 flex items-center justify-between gap-3">
                 <button
@@ -756,7 +784,7 @@ export function FunnelFlow({
                 </button>
                 <button
                   type="submit"
-                  className="inline-flex items-center gap-2 rounded-full bg-coral px-6 py-3 text-sm font-semibold text-ink shadow-lg shadow-coral/25 transition-colors hover:bg-[#f76f55]"
+                  className="inline-flex items-center gap-2 rounded-full bg-coral px-6 py-3 text-sm font-semibold text-pure shadow-lg shadow-coral/25 transition-colors hover:bg-coral-hover"
                 >
                   Reveal My Skin Plan
                   <Sparkles className="h-4 w-4" aria-hidden="true" />
@@ -770,60 +798,45 @@ export function FunnelFlow({
       {/* Right Column: Live Plan & Fit Score Preview */}
       <aside className="flex flex-col gap-4 lg:col-span-4">
         <div className="rounded-3xl border border-coral bg-peach p-6 text-evergreen shadow-xl shadow-black/15">
-          <div className="flex items-center justify-between">
-            <span className="text-[12px] font-semibold text-evergreen/70">
-              Live AI Fit Preview
-            </span>
-            <span className="rounded-full bg-evergreen px-2.5 py-1 text-[12px] font-semibold text-peach">
-              {scoreResult.tier}
-            </span>
-          </div>
+          <p className="text-[12px] font-semibold text-evergreen/70">
+            Your plan so far
+          </p>
 
-          <div className="mt-4 flex items-baseline gap-2">
-            <span className="font-medium tracking-[-0.035em] text-5xl text-evergreen tabular-nums">
-              {scoreResult.score}
-            </span>
-            <span className="text-xs text-evergreen/75">/ 99 score</span>
-          </div>
-
-          <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-evergreen/12">
-            <div
-              className="h-full rounded-full bg-coral transition-all duration-300"
-              style={{ width: `${scoreResult.score}%` }}
-            />
-          </div>
-
-          <div className="mt-5 space-y-2.5 border-t border-evergreen/12 pt-4 text-xs">
+          <div className="mt-4 space-y-2.5 border-t border-evergreen/12 pt-4 text-xs">
             <div className="flex items-center justify-between gap-2">
               <span className="text-evergreen/70">Selected Focus</span>
               <span className="font-semibold text-evergreen">
-                {scoreResult.goalLabel}
+                {guide.picked("goal") ? scoreResult.goalLabel : "Not chosen yet"}
               </span>
             </div>
             <div className="flex items-center justify-between gap-2">
               <span className="text-evergreen/70">Plan Structure</span>
               <span className="font-semibold text-evergreen">
-                {scoreResult.planLabel}
+                {guide.picked("plan") ? scoreResult.planLabel : "Not chosen yet"}
               </span>
             </div>
             <div className="flex items-center justify-between gap-2">
-              <span className="text-evergreen/70">Est. Annual Value</span>
+              <span className="text-evergreen/70">Est. Annual Cost</span>
               <span className="font-semibold text-evergreen tabular-nums">
-                ${scoreResult.estimatedLtvUsd.toLocaleString()}
+                {guide.picked("goal")
+                  ? `$${scoreResult.estimatedLtvUsd.toLocaleString()}`
+                  : "Not yet"}
               </span>
             </div>
             <div className="flex items-center justify-between gap-2">
               <span className="text-evergreen/70">VIP Annual Savings</span>
-              <span className="font-semibold text-[#b23a20] tabular-nums">
-                ${scoreResult.estimatedVipSavings.toLocaleString()}
+              <span className="font-semibold text-[#a83519] tabular-nums">
+                {guide.picked("goal", "plan")
+                  ? `$${scoreResult.estimatedVipSavings.toLocaleString()}`
+                  : "Not yet"}
               </span>
             </div>
           </div>
         </div>
 
         <div className="rounded-3xl border border-line bg-pure p-5">
-          <div className="flex items-center gap-2 text-[#b23a20]">
-            <Clock3 className="h-4 w-4 text-[#b23a20]" aria-hidden="true" />
+          <div className="flex items-center gap-2 text-[#a83519]">
+            <Clock3 className="h-4 w-4 text-[#a83519]" aria-hidden="true" />
             <span className="text-[12px] font-semibold ">
               What Happens Next
             </span>
