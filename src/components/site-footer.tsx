@@ -203,7 +203,7 @@ export function SiteFooter({ tone = "dark" }: SiteFooterProps) {
                 <li className="font-mono text-[13px] tabular-nums">
                   {BRAND.phone}
                 </li>
-                <li className="text-[12.5px] whitespace-nowrap">{BRAND.email}</li>
+                <li className="text-[12.5px] [overflow-wrap:anywhere]">{BRAND.email}</li>
                 <li className={isLight ? "text-muted-ink" : "text-white/60"}>
                   {BRAND.hours}
                 </li>
