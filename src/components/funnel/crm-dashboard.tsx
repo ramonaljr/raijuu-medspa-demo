@@ -215,26 +215,82 @@ const CONFIG: CrmConfig<CrmLead> = {
       },
     },
   ],
+  companies: {
+    fields: [
+      { id: "perk", label: "Member perk", type: "text" },
+      { id: "referrals", label: "Guests sent", type: "number" },
+    ],
+    records: () => [
+      {
+        name: "The Alder Hotel",
+        people: ["Aria Kensington", "Mila Navarro"],
+        values: {
+          status: "Partner",
+          industry: "Hotel",
+          perk: "10% off the first facial",
+          referrals: 14,
+        },
+      },
+      {
+        name: "Veil & Vow Bridal",
+        people: ["Claire Sato"],
+        values: {
+          status: "Partner",
+          industry: "Weddings",
+          perk: "Bridal glow package",
+          referrals: 9,
+        },
+      },
+      {
+        name: "Forma Pilates",
+        people: ["Nadia Okafor"],
+        values: {
+          status: "Active",
+          industry: "Fitness",
+          perk: "Free skin scan",
+          referrals: 6,
+        },
+      },
+      {
+        name: "Lumen Law Group",
+        values: { status: "Prospect", industry: "Law firm" },
+      },
+    ],
+  },
   rules: [
     {
       when: { type: "created" },
       if: { field: "value", op: "more", value: "2500" },
-      then: { type: "task", title: "Send {name} the consent form", days: 0 },
+      steps: [{ type: "task", title: "Send {name} the consent form", days: 0 }],
     },
     {
       when: { type: "stage", stage: "consult-booked" },
-      then: {
-        type: "task",
-        title: "Check {name}'s allergies before the visit",
-        days: 1,
-      },
+      steps: [
+        {
+          type: "task",
+          title: "Check {name}'s allergies before the visit",
+          days: 1,
+        },
+      ],
     },
     {
       when: { type: "stage", stage: "vip-member" },
-      then: {
-        type: "message",
-        text: "Welcome, {name}. Your membership is on, and your first visit is ready to book.",
-      },
+      steps: [
+        {
+          type: "message",
+          text: "Welcome, {name}. Your membership is on, and your first visit is ready to book.",
+        },
+        { type: "wait", amount: 2, unit: "days" },
+        {
+          type: "check",
+          filter: { field: "stage", op: "is", value: "vip-member" },
+        },
+        {
+          type: "task",
+          title: "Help {name} book the first member visit",
+          days: 0,
+        },
+      ],
     },
   ],
   toDeal: (lead) => ({
