@@ -28,11 +28,11 @@ export default function FunnelPage() {
     <div className="flex min-h-screen flex-col bg-evergreen text-pure">
       {/* Cohesive Elunora Evergreen + Coral Top Bar */}
       <header className="sticky top-0 z-40 border-b border-white/10 bg-evergreen/90 backdrop-blur-xl">
-        <div className="mx-auto flex h-[74px] max-w-7xl items-center justify-between gap-4 px-5 sm:px-8 lg:px-10">
-          <div className="flex items-center gap-4">
+        <div className="mx-auto flex h-[74px] max-w-7xl items-center justify-between gap-4 px-5 max-[379px]:gap-2 max-[359px]:px-4 sm:px-8 lg:px-10">
+          <div className="flex items-center gap-4 max-[379px]:gap-2">
             <Link
               href="/"
-              className="group inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/5 px-3 py-1.5 text-xs font-medium text-white/80 transition-colors hover:border-coral/50 hover:text-pure"
+              className="group inline-flex items-center gap-2 max-[339px]:hidden rounded-full border border-white/12 bg-white/5 px-3 py-1.5 text-xs font-medium text-white/80 transition-colors hover:border-coral/50 hover:text-pure"
               aria-label="Back to Solene Aesthetics Showcase"
             >
               <ArrowLeft
@@ -55,9 +55,9 @@ export default function FunnelPage() {
 
           <a
             href={BRAND.phoneHref}
-            className="inline-flex shrink-0 items-center gap-2 rounded-full border border-white/15 bg-evergreen-elevated px-4 py-2 text-xs font-semibold text-pure transition-colors hover:border-coral hover:bg-coral"
+            className="inline-flex shrink-0 items-center gap-2 rounded-full border border-white/15 bg-evergreen-elevated px-4 py-2 max-[379px]:px-3 text-xs font-semibold text-pure transition-colors hover:border-coral hover:bg-coral"
           >
-            <Phone className="h-3.5 w-3.5 text-peach" aria-hidden="true" />
+            <Phone className="h-3.5 w-3.5 text-peach max-[359px]:hidden" aria-hidden="true" />
             <span className="font-mono tabular-nums">{BRAND.phone}</span>
           </a>
         </div>
