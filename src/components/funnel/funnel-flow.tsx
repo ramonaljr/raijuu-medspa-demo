@@ -21,6 +21,19 @@ import {
 import { NextSteps } from "@/components/crm/next-steps";
 import { CRM_LOOK } from "@/components/funnel/crm-dashboard";
 import {
+  HoneypotField,
+  clearFunnelDraft,
+  fetchLiveBusyEvents,
+  generateUpcomingSlots,
+  isHoneypotTripped,
+  loadFunnelDraft,
+  readBusyEvents,
+  saveFunnelDraft,
+  useFunnelCurrency,
+  type CalendarInviteInput,
+  type SlotOption,
+} from "@/components/crm/funnel";
+import {
   CONSULT_SLOTS,
   FUNNEL_EXPERIENCE_OPTIONS,
   FUNNEL_GOAL_OPTIONS,
@@ -31,11 +44,48 @@ import {
   type CrmLead,
 } from "@/lib/solene-data";
 
+export interface BookedSlotPayload {
+  label: string;
+  start: string;
+  end: string;
+  resource?: string;
+}
+
+interface MedspaFunnelDraft {
+  step: number;
+  goal: string;
+  experience: string;
+  timeline: string;
+  planPreference: string;
+  firstName: string;
+  lastName: string;
+  email: string;
+  phone: string;
+}
+
+interface DisplayConsultSlot {
+  id: string;
+  date: string;
+  time: string;
+  provider: string;
+  start: string;
+  end: string;
+  busy: boolean;
+  busyReason?: string;
+}
+
+const DRAFT_KEY = `${CRM_LOOK.storageKey}:funnel-draft`;
+const SLOT_PROVIDERS = ["Elena Chen", "Maya Laurent"] as const;
+
 interface FunnelFlowProps {
   initialGoal?: string;
   initialVip?: boolean;
   onLeadSubmitted: (lead: CrmLead) => void;
-  onSlotBooked: (leadId: string, slotLabel: string, smsText: string) => void;
+  onSlotBooked: (
+    leadId: string,
+    slot: BookedSlotPayload,
+    smsText: string,
+  ) => void;
   onOpenCrm: (leadId?: string) => void;
 }
 
@@ -80,13 +130,149 @@ export function FunnelFlow({
   const [lastName, setLastName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
+  const [honeypot, setHoneypot] = useState("");
   const [error, setError] = useState("");
 
   const [submittedLeadId, setSubmittedLeadId] = useState<string | null>(null);
   const [selectedSlotId, setSelectedSlotId] = useState<string | null>(null);
+  const [draftRestored, setDraftRestored] = useState(false);
+  const [draftReady, setDraftReady] = useState(false);
+  const [availableSlots, setAvailableSlots] = useState<DisplayConsultSlot[]>(
+    () =>
+      CONSULT_SLOTS.map((s) => ({
+        id: s.id,
+        date: s.date,
+        time: s.time,
+        provider: s.provider,
+        start: "",
+        end: "",
+        busy: false,
+      })),
+  );
+
+  const { formatMoney } = useFunnelCurrency(CRM_LOOK.storageKey);
 
   useEffect(() => {
     setMounted(true);
+
+    const saved = loadFunnelDraft<MedspaFunnelDraft>(DRAFT_KEY);
+    if (saved) {
+      if (
+        !initialGoal &&
+        saved.goal &&
+        FUNNEL_GOAL_OPTIONS.some((o) => o.value === saved.goal)
+      ) {
+        setGoal(saved.goal);
+        pick("goal");
+      }
+      if (
+        saved.experience &&
+        FUNNEL_EXPERIENCE_OPTIONS.some((o) => o.value === saved.experience)
+      ) {
+        setExperience(saved.experience);
+        pick("experience");
+      }
+      if (
+        saved.timeline &&
+        FUNNEL_TIMELINE_OPTIONS.some((o) => o.value === saved.timeline)
+      ) {
+        setTimeline(saved.timeline);
+        pick("timeline");
+      }
+      if (
+        !initialVip &&
+        saved.planPreference &&
+        FUNNEL_PLAN_OPTIONS.some((o) => o.value === saved.planPreference)
+      ) {
+        setPlanPreference(saved.planPreference);
+        pick("plan");
+      }
+      if (typeof saved.firstName === "string") setFirstName(saved.firstName);
+      if (typeof saved.lastName === "string") setLastName(saved.lastName);
+      if (typeof saved.email === "string") setEmail(saved.email);
+      if (typeof saved.phone === "string") setPhone(saved.phone);
+      if (typeof saved.step === "number" && saved.step >= 0 && saved.step <= 3) {
+        setStep(saved.step);
+      }
+      setDraftRestored(true);
+    }
+    setDraftReady(true);
+  }, [initialGoal, initialVip, pick]);
+
+  useEffect(() => {
+    if (!draftReady || submittedLeadId) return;
+    const hasMeaningfulInput =
+      step > 0 ||
+      Boolean(firstName.trim()) ||
+      Boolean(lastName.trim()) ||
+      Boolean(email.trim()) ||
+      Boolean(phone.trim());
+    if (!hasMeaningfulInput) return;
+    saveFunnelDraft<MedspaFunnelDraft>(DRAFT_KEY, {
+      step,
+      goal,
+      experience,
+      timeline,
+      planPreference,
+      firstName,
+      lastName,
+      email,
+      phone,
+    });
+  }, [
+    draftReady,
+    submittedLeadId,
+    step,
+    goal,
+    experience,
+    timeline,
+    planPreference,
+    firstName,
+    lastName,
+    email,
+    phone,
+  ]);
+
+  useEffect(() => {
+    let active = true;
+    const buildSlots = (busyEvents: ReturnType<typeof readBusyEvents>) => {
+      const times = ["9:30 AM", "11:00 AM", "1:30 PM", "3:30 PM"] as const;
+      const groups = generateUpcomingSlots({
+        days: 2,
+        includeWeekends: false,
+        times,
+        durationMinutes: 45,
+        busyEvents,
+      });
+      const flat: SlotOption[] = groups.flatMap((g) => g.slots).slice(0, 6);
+      const next: DisplayConsultSlot[] = flat.map((slot, idx) => {
+        const provider = SLOT_PROVIDERS[idx % SLOT_PROVIDERS.length];
+        return {
+          id: slot.id,
+          date: slot.dayLabel,
+          time: slot.timeLabel,
+          provider,
+          start: slot.start,
+          end: slot.end,
+          busy: slot.busy,
+          busyReason: slot.busyReason,
+        };
+      });
+      if (active && next.length > 0) setAvailableSlots(next);
+    };
+
+    const localBusy = readBusyEvents(CRM_LOOK.storageKey);
+    buildSlots(localBusy);
+
+    void fetchLiveBusyEvents(CRM_LOOK.basePath).then((liveBusy) => {
+      if (active && liveBusy.length > 0) {
+        buildSlots([...localBusy, ...liveBusy]);
+      }
+    });
+
+    return () => {
+      active = false;
+    };
   }, []);
 
   useEffect(() => {
@@ -120,13 +306,28 @@ export function FunnelFlow({
   );
 
   const selectedSlot = useMemo(
-    () => CONSULT_SLOTS.find((slot) => slot.id === selectedSlotId),
-    [selectedSlotId],
+    () => availableSlots.find((slot) => slot.id === selectedSlotId),
+    [availableSlots, selectedSlotId],
   );
 
   const slotLabel = selectedSlot
     ? `${selectedSlot.date} · ${selectedSlot.time} (${selectedSlot.provider})`
     : undefined;
+
+  const calendarInvite = useMemo<CalendarInviteInput | null>(() => {
+    if (!selectedSlot || !selectedSlot.start) return null;
+    return {
+      title: `Solene ${scoreResult.goalLabel} Consult`,
+      start: selectedSlot.start,
+      end: selectedSlot.end || undefined,
+      description: `${scoreResult.planLabel} · ${scoreResult.recommendedConsultDuration} with ${selectedSlot.provider}.`,
+      location: "Solene Aesthetics Studio",
+      organizerName: "Solene Aesthetics",
+      attendeeName: `${firstName.trim()} ${lastName.trim()}`.trim() || undefined,
+      attendeeEmail: email.trim() || undefined,
+      uid: submittedLeadId ? `solene-${submittedLeadId}` : undefined,
+    };
+  }, [selectedSlot, scoreResult, firstName, lastName, email, submittedLeadId]);
 
   const smsText = useMemo(
     () => buildSmsPreview(firstName || "Elena", scoreResult, slotLabel),
@@ -143,6 +344,12 @@ export function FunnelFlow({
 
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (isHoneypotTripped(honeypot)) {
+      clearFunnelDraft(DRAFT_KEY);
+      setDraftRestored(false);
+      setSubmittedLeadId(`live-${Date.now()}`);
+      return;
+    }
     if (!firstName.trim() || !email.trim().includes("@") || !phone.trim()) {
       setError(
         "Please add your first name, a valid email, and mobile number (or click Prefill sample guest).",
@@ -180,21 +387,36 @@ export function FunnelFlow({
       ],
     };
 
+    clearFunnelDraft(DRAFT_KEY);
+    setDraftRestored(false);
     onLeadSubmitted(newLead);
     setSubmittedLeadId(leadId);
   }
 
   function handleBookSlot(slotId: string) {
+    const chosen = availableSlots.find((s) => s.id === slotId);
+    if (!chosen || chosen.busy || !submittedLeadId) return;
     setSelectedSlotId(slotId);
-    const chosen = CONSULT_SLOTS.find((s) => s.id === slotId);
-    if (!chosen || !submittedLeadId) return;
     const label = `${chosen.date} · ${chosen.time} (${chosen.provider})`;
     const bookedSms = buildSmsPreview(
       firstName.trim() || "there",
       scoreResult,
       label,
     );
-    onSlotBooked(submittedLeadId, label, bookedSms);
+    const fallbackStart = new Date(Date.now() + 86_400_000);
+    fallbackStart.setHours(10, 0, 0, 0);
+    onSlotBooked(
+      submittedLeadId,
+      {
+        label,
+        start: chosen.start || fallbackStart.toISOString(),
+        end:
+          chosen.end ||
+          new Date(fallbackStart.getTime() + 45 * 60_000).toISOString(),
+        resource: chosen.provider,
+      },
+      bookedSms,
+    );
   }
 
   const invalid = {
@@ -204,9 +426,16 @@ export function FunnelFlow({
   };
 
   function handleReset() {
+    clearFunnelDraft(DRAFT_KEY);
+    setDraftRestored(false);
     setSubmittedLeadId(null);
     setSelectedSlotId(null);
     setStep(0);
+    setFirstName("");
+    setLastName("");
+    setEmail("");
+    setPhone("");
+    setHoneypot("");
     setError("");
     guide.reset();
   }
@@ -248,25 +477,25 @@ export function FunnelFlow({
               <div className="rounded-2xl border border-evergreen/10 bg-pure p-3.5">
                 <p className="text-[12px] text-muted-ink">Annual Plan Est.</p>
                 <p className="mt-1 font-medium tracking-[-0.035em] text-2xl text-evergreen tabular-nums">
-                  ${scoreResult.estimatedLtvUsd.toLocaleString()}
+                  {formatMoney(scoreResult.estimatedLtvUsd)}
                 </p>
               </div>
               <div className="rounded-2xl border border-coral/25 bg-pure p-3.5">
                 <p className="text-[12px] text-[#a83519]">VIP Savings</p>
                 <p className="mt-1 font-medium tracking-[-0.035em] text-2xl text-[#a83519] tabular-nums">
-                  ${scoreResult.estimatedVipSavings.toLocaleString()}
+                  {formatMoney(scoreResult.estimatedVipSavings)}
                 </p>
               </div>
               <div className="rounded-2xl border border-evergreen/10 bg-pure p-3.5">
                 <p className="text-[12px] text-muted-ink">Monthly Option</p>
                 <p className="mt-1 font-medium tracking-[-0.035em] text-2xl text-evergreen tabular-nums">
-                  ${scoreResult.vipMonthlyUsd}/mo
+                  {formatMoney(scoreResult.vipMonthlyUsd)}/mo
                 </p>
               </div>
               <div className="rounded-2xl border border-evergreen/10 bg-pure p-3.5">
                 <p className="text-[12px] text-muted-ink">First Visit Est.</p>
                 <p className="mt-1 font-medium tracking-[-0.035em] text-2xl text-evergreen tabular-nums">
-                  ${scoreResult.estimatedFirstVisitUsd}
+                  {formatMoney(scoreResult.estimatedFirstVisitUsd)}
                 </p>
               </div>
             </div>
@@ -310,17 +539,22 @@ export function FunnelFlow({
             </p>
 
             <div className="mt-5 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-1">
-              {CONSULT_SLOTS.map((slot) => {
+              {availableSlots.map((slot) => {
                 const isSelected = selectedSlotId === slot.id;
+                const isBusy = slot.busy && !isSelected;
                 return (
                   <button
                     key={slot.id}
-                    type="button" aria-pressed={isSelected}
+                    type="button"
+                    aria-pressed={isSelected}
+                    disabled={isBusy}
                     onClick={() => handleBookSlot(slot.id)}
                     className={`flex items-center justify-between gap-3 rounded-2xl border px-4 py-3 text-left transition-all ${
-                      isSelected
-                        ? "border-coral bg-coral text-pure shadow-lg shadow-coral/25"
-                        : "border-line bg-stone text-ink hover:border-coral hover:bg-stone"
+                      isBusy
+                        ? "cursor-not-allowed border-line/70 bg-stone/60 text-muted-ink opacity-70"
+                        : isSelected
+                          ? "border-coral bg-coral text-pure shadow-lg shadow-coral/25"
+                          : "border-line bg-stone text-ink hover:border-coral hover:bg-stone"
                     }`}
                   >
                     <div>
@@ -333,16 +567,19 @@ export function FunnelFlow({
                         }`}
                       >
                         {slot.provider}
+                        {isBusy && slot.busyReason ? ` · ${slot.busyReason}` : ""}
                       </p>
                     </div>
                     <span
                       className={`inline-flex shrink-0 items-center rounded-full px-2.5 py-1 text-[12px] font-semibold ${
-                        isSelected
-                          ? "bg-pure text-evergreen"
-                          : "bg-white/10 text-[#a83519]"
+                        isBusy
+                          ? "bg-muted-ink/15 text-muted-ink"
+                          : isSelected
+                            ? "bg-pure text-evergreen"
+                            : "bg-white/10 text-[#a83519]"
                       }`}
                     >
-                      {isSelected ? "Held" : "Hold"}
+                      {isBusy ? "Booked" : isSelected ? "Held" : "Hold"}
                     </span>
                   </button>
                 );
@@ -361,7 +598,39 @@ export function FunnelFlow({
           </div>
         </div>
 
-        <NextSteps {...CRM_LOOK} name={firstName} message={smsText} />
+        <NextSteps
+          {...CRM_LOOK}
+          name={firstName}
+          message={smsText}
+          recipientEmail={email.trim() || undefined}
+          recipientPhone={phone.trim() || undefined}
+          calendarInvite={calendarInvite}
+          receipt={{
+            title: "Solene Skin Consultation Summary",
+            referenceId: submittedLeadId,
+            summaryLines: [
+              { label: "Focus", value: scoreResult.goalLabel },
+              { label: "Plan", value: scoreResult.planLabel },
+              {
+                label: "Est. Annual Plan",
+                value: formatMoney(scoreResult.estimatedLtvUsd),
+              },
+              {
+                label: "VIP Savings",
+                value: formatMoney(scoreResult.estimatedVipSavings),
+              },
+              ...(selectedSlot
+                ? [
+                    {
+                      label: "Consult Slot",
+                      value: `${selectedSlot.date} at ${selectedSlot.time} (${selectedSlot.provider})`,
+                    },
+                  ]
+                : []),
+            ],
+            footer: "Presented by Solene Aesthetics · Demo intake receipt",
+          }}
+        />
       </motion.div>
     );
   }
@@ -405,6 +674,19 @@ export function FunnelFlow({
             Step {step + 1} of 4
           </span>
         </div>
+
+        {draftRestored && (
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-coral/30 bg-peach/60 px-4 py-2 text-xs text-evergreen">
+            <span>Draft restored</span>
+            <button
+              type="button"
+              onClick={handleReset}
+              className="font-semibold text-[#a83519] underline-offset-2 hover:underline"
+            >
+              Start over
+            </button>
+          </div>
+        )}
 
         <AnimatePresence mode="wait">
           {step === 0 && (
@@ -452,7 +734,7 @@ export function FunnelFlow({
                         {opt.sublabel}
                       </p>
                       <p className="mt-3 text-[12px] text-[#a83519]">
-                        Est. plan value ${opt.baseValue.toLocaleString()}
+                        Est. plan value {formatMoney(opt.baseValue)}
                       </p>
                     </button>
                   );
@@ -615,7 +897,7 @@ export function FunnelFlow({
                       <div className="text-right">
                         {opt.monthlyEst > 0 ? (
                           <p className="font-medium tracking-[-0.035em] text-xl text-[#a83519] tabular-nums">
-                            ${opt.monthlyEst}/mo
+                            {formatMoney(opt.monthlyEst)}/mo
                           </p>
                         ) : (
                           <p className="text-[12px] text-muted-ink">
@@ -683,6 +965,8 @@ export function FunnelFlow({
                   Prefill sample guest
                 </button>
               </div>
+
+              <HoneypotField value={honeypot} onChange={setHoneypot} />
 
               <div className="mt-6 grid gap-4 sm:grid-cols-2">
                 <div>
@@ -819,7 +1103,7 @@ export function FunnelFlow({
               <span className="text-evergreen/70">Est. Annual Cost</span>
               <span className="font-semibold text-evergreen tabular-nums">
                 {guide.picked("goal")
-                  ? `$${scoreResult.estimatedLtvUsd.toLocaleString()}`
+                  ? formatMoney(scoreResult.estimatedLtvUsd)
                   : "Not yet"}
               </span>
             </div>
@@ -827,7 +1111,7 @@ export function FunnelFlow({
               <span className="text-evergreen/70">VIP Annual Savings</span>
               <span className="font-semibold text-[#a83519] tabular-nums">
                 {guide.picked("goal", "plan")
-                  ? `$${scoreResult.estimatedVipSavings.toLocaleString()}`
+                  ? formatMoney(scoreResult.estimatedVipSavings)
                   : "Not yet"}
               </span>
             </div>

@@ -679,6 +679,109 @@ const CONFIG: CrmConfig<CrmLead> = {
       time: m.time,
     })),
   }),
+  onFunnelLead: (lead, deal) => {
+    const ext = lead as CrmLead & {
+      bookedSlotStart?: string;
+      bookedSlotEnd?: string;
+      bookedResource?: string;
+    };
+    const utmKeys = [
+      "utm_source",
+      "utm_medium",
+      "utm_campaign",
+      "utm_content",
+      "utm_term",
+      "gclid",
+      "fbclid",
+      "msclkid",
+      "ref",
+      "referrer",
+    ] as const;
+    const preservedUtm: Record<string, string> = {};
+    for (const key of utmKeys) {
+      const val = deal.values?.[key];
+      if (typeof val === "string" && val.trim()) preservedUtm[key] = val;
+    }
+
+    const matchedProvider =
+      ext.bookedResource && PROVIDERS.includes(ext.bookedResource)
+        ? ext.bookedResource
+        : PROVIDERS.find((p) => (lead.consultSlot ?? "").includes(p)) ??
+          PROVIDERS[0];
+
+    const hasSlot = Boolean(lead.consultSlot || ext.bookedSlotStart);
+    const startIso = ext.bookedSlotStart || `${day(1)}T10:00:00`;
+    const endIso = ext.bookedSlotEnd || `${day(1)}T10:45:00`;
+    const visitDate = startIso.slice(0, 10);
+    const isVip = lead.planLabel === "VIP Glow Membership";
+    const membershipId = isVip
+      ? `rec-funnel-memberships-${deal.id}-0`
+      : undefined;
+    const sessionId = `rec-funnel-sessions-${deal.id}-0`;
+
+    const records: Array<{
+      id?: string;
+      object: string;
+      values: Record<string, string | number | boolean>;
+      relations?: Record<string, string | string[]>;
+    }> = [];
+
+    if (membershipId) {
+      records.push({
+        id: membershipId,
+        object: "memberships",
+        values: {
+          name: "VIP Glow",
+          status: "Trial",
+          monthly: 289,
+          credits: 1,
+          renews: day(30),
+        },
+      });
+    }
+
+    records.push({
+      id: sessionId,
+      object: "sessions",
+      ...(membershipId ? { relations: { membership: membershipId } } : {}),
+      values: {
+        name: lead.treatmentInterest || deal.title,
+        status: hasSlot ? "Booked" : "Planned",
+        visit: 1,
+        area: "Full face",
+        provider: matchedProvider,
+        ...(membershipId ? { membership: membershipId } : {}),
+        date: visitDate,
+      },
+    });
+
+    return {
+      values: {
+        ...preservedUtm,
+        plan: lead.planLabel,
+        savings: lead.estSavings,
+      },
+      ...(hasSlot
+        ? {
+            event: {
+              id: `evt-funnel-${deal.id}`,
+              title: `${deal.name} — ${deal.title} Consult`,
+              start: startIso,
+              end: endIso,
+              dealId: deal.id,
+              recordId: sessionId,
+              objectId: "sessions",
+              resource: matchedProvider,
+              status: "confirmed" as const,
+              notes: lead.consultSlot
+                ? `Booked via funnel: ${lead.consultSlot}`
+                : "Booked via consult funnel",
+            },
+          }
+        : {}),
+      records,
+    };
+  },
   sample: (n, id) => ({
     ...CRM_SIMULATED_LEADS[n % CRM_SIMULATED_LEADS.length],
     id,
@@ -693,4 +796,9 @@ export function CrmDashboard(props: CrmProps<CrmLead>) {
 }
 
 /** Shared with the form, so both sides show the same steps and colours */
-export const CRM_LOOK = { steps: CONFIG.steps, theme: CONFIG.theme };
+export const CRM_LOOK = {
+  steps: CONFIG.steps,
+  theme: CONFIG.theme,
+  storageKey: "crm:Solene",
+  basePath: CONFIG.basePath,
+};
