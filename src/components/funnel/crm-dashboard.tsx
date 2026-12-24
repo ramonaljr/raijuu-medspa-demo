@@ -1,9 +1,20 @@
 "use client";
 
 import { CrmShell } from "@/components/crm/crm-shell";
-import { day } from "@/components/crm/store";
-import type { CrmConfig, CrmProps } from "@/components/crm/types";
 import {
+  addNote,
+  addTask,
+  day,
+  setRecord,
+} from "@/components/crm/store";
+import {
+  formatMoney,
+  type CrmConfig,
+  type CrmProps,
+  type ObjectRecord,
+} from "@/components/crm/types";
+import {
+  BASE_PATH,
   CRM_SIMULATED_LEADS,
   CRM_STAGES,
   type CrmLead,
@@ -11,7 +22,13 @@ import {
 
 const ODDS = [0.1, 0.35, 0.65, 0.85];
 
+const PROVIDERS = ["Elena Chen", "Maya Laurent"];
+
+const isActiveStatus = (v: unknown) =>
+  String(v ?? "").toLowerCase() === "active";
+
 const CONFIG: CrmConfig<CrmLead> = {
+  basePath: BASE_PATH,
   brand: "Solene",
   greetingName: "Claire",
   person: "guest",
@@ -22,11 +39,26 @@ const CONFIG: CrmConfig<CrmLead> = {
     63000,
   ],
   monthlyTarget: 75000,
-  stages: CRM_STAGES.map((s, i) => ({
-    id: s.id,
-    label: s.label,
-    odds: ODDS[i],
-  })),
+  stages: [
+    ...CRM_STAGES.map((s, i) => ({
+      id: s.id,
+      label: s.label,
+      odds: ODDS[i],
+      kind: "open" as const,
+    })),
+    {
+      id: "package-purchased",
+      label: "Package Purchased",
+      odds: 1,
+      kind: "won",
+    },
+    {
+      id: "lapsed",
+      label: "Lapsed",
+      odds: 0,
+      kind: "lost",
+    },
+  ],
   theme: {
     bg: "#f5ece7",
     card: "#ffffff",
@@ -139,7 +171,13 @@ const CONFIG: CrmConfig<CrmLead> = {
           id: "provider",
           label: "Provider",
           type: "choice",
-          options: ["Elena Chen", "Maya Laurent"],
+          options: PROVIDERS,
+        },
+        {
+          id: "membership",
+          label: "Membership",
+          type: "relation",
+          targetObject: "memberships",
         },
         { id: "date", label: "Date", type: "date" },
       ],
@@ -188,6 +226,7 @@ const CONFIG: CrmConfig<CrmLead> = {
         visit: 2,
         area: "Cheeks",
         provider: "Elena Chen",
+        membership: "rec-0",
         date: day(6),
       },
     },
@@ -200,6 +239,7 @@ const CONFIG: CrmConfig<CrmLead> = {
         visit: 1,
         area: "Full face",
         provider: "Elena Chen",
+        date: day(2),
       },
     },
     {
@@ -211,6 +251,7 @@ const CONFIG: CrmConfig<CrmLead> = {
         visit: 4,
         area: "Full face",
         provider: "Maya Laurent",
+        membership: "rec-1",
         date: day(-3),
       },
     },
@@ -291,6 +332,328 @@ const CONFIG: CrmConfig<CrmLead> = {
           days: 0,
         },
       ],
+    },
+    {
+      when: {
+        type: "objectUpdated",
+        object: "sessions",
+        field: "status",
+        value: "Done",
+      },
+      steps: [
+        {
+          type: "message",
+          channel: "sms",
+          text: "Hi {name}, thank you for visiting Solene today. For the next 24 hours, avoid saunas, heavy workouts, and active retinoids, and wear mineral SPF tomorrow morning.",
+        },
+        {
+          type: "task",
+          title: "Send 24h post-care check-in to {name}",
+          days: 1,
+        },
+      ],
+    },
+    {
+      when: {
+        type: "dateDue",
+        scope: "deals",
+        dateField: "birthday",
+        offsetDays: 0,
+      },
+      steps: [
+        {
+          type: "message",
+          channel: "email",
+          text: "Happy birthday, {name}! Enjoy a complimentary LED glow boost on your next Solene visit this month.",
+        },
+        {
+          type: "task",
+          title: "Apply VIP birthday perk credit for {name}",
+          days: 0,
+        },
+      ],
+    },
+    {
+      when: {
+        type: "dateDue",
+        scope: "sessions",
+        dateField: "date",
+        offsetDays: 90,
+      },
+      steps: [
+        {
+          type: "task",
+          title: "Invite {name} for their 90-day touch-up visit",
+          days: 0,
+        },
+      ],
+    },
+  ],
+  templates: [
+    {
+      name: "Pre-Visit Prep & Consent",
+      channel: "email",
+      body: "Hi {name}, we are looking forward to seeing you for {interest}. Please pause retinoids and exfoliants 5 days before your visit and complete your digital consent form ahead of arrival.",
+    },
+    {
+      name: "24h Post-Care",
+      channel: "sms",
+      body: "Hi {name}, checking in 24 hours after your Solene visit! Keep your barrier calm with gentle cleanser, moisturizer, and mineral SPF. Reply anytime if you have questions.",
+    },
+    {
+      name: "90-Day Touch-Up",
+      channel: "sms",
+      body: "Hi {name}, it has been about 90 days since your last session—the ideal window to maintain your results. Shall we reserve a slot with your provider this week?",
+    },
+    {
+      name: "VIP Birthday Perk",
+      channel: "email",
+      body: "Happy birthday, {name}! As a thank-you from Solene, we added a complimentary LED cellular glow boost to your account for your next visit this month.",
+    },
+  ],
+  calendarResource: {
+    label: "Provider",
+    field: "provider",
+    objectId: "sessions",
+    options: PROVIDERS,
+  },
+  events: [
+    {
+      title: "Mila Navarro — BBL + VISIA Consult",
+      start: `${day(0)}T11:00`,
+      end: `${day(0)}T12:00`,
+      dealId: "spa-lead-2",
+      recordId: "rec-4",
+      objectId: "sessions",
+      resource: "Elena Chen",
+      status: "confirmed",
+      notes: "VISIA 3D baseline scan and pigment calibration.",
+    },
+    {
+      title: "Savannah Cho — Balance Consult",
+      start: `${day(1)}T10:15`,
+      end: `${day(1)}T11:00`,
+      dealId: "spa-lead-4",
+      resource: "Maya Laurent",
+      status: "confirmed",
+      notes: "First-time neuromodulator consultation.",
+    },
+    {
+      title: "Claire Sato — HydraFacial Follow-Up",
+      start: `${day(2)}T14:00`,
+      end: `${day(2)}T15:00`,
+      dealId: "spa-lead-3",
+      recordId: "rec-5",
+      objectId: "sessions",
+      resource: "Maya Laurent",
+      status: "confirmed",
+      notes: "VIP monthly credit visit + barrier check.",
+    },
+    {
+      title: "Nadia Okafor — Event Glow Facial",
+      start: `${day(3)}T09:30`,
+      end: `${day(3)}T10:30`,
+      dealId: "spa-lead-6",
+      resource: "Elena Chen",
+      status: "tentative",
+      notes: "Pending consent form confirmation.",
+    },
+    {
+      title: "Aria Kensington — Collagen Session 2",
+      start: `${day(6)}T11:00`,
+      end: `${day(6)}T12:00`,
+      dealId: "spa-lead-1",
+      recordId: "rec-3",
+      objectId: "sessions",
+      resource: "Elena Chen",
+      status: "confirmed",
+      notes: "VIP member session 2 of 3; deduct credit upon completion.",
+    },
+  ],
+  savedViews: [
+    {
+      name: "VIP Members",
+      scope: "deals",
+      mode: "table",
+      filters: [{ field: "stage", op: "is", value: "vip-member" }],
+      sort: { field: "value", desc: true },
+      hidden: [],
+    },
+    {
+      name: "Missing Consent",
+      scope: "deals",
+      mode: "table",
+      filters: [{ field: "consent", op: "is", value: "false" }],
+      sort: { field: "score", desc: true },
+      hidden: [],
+    },
+    {
+      name: "Follow-Up Due",
+      scope: "sessions",
+      mode: "table",
+      filters: [{ field: "status", op: "is", value: "Follow-up due" }],
+      sort: { field: "date", desc: false },
+      hidden: [],
+    },
+  ],
+  dealActions: [
+    {
+      id: "check-consent-gate",
+      label: "Check Consent Gate",
+      run: (deal, state) => {
+        const signed = Boolean(deal.values.consent);
+        if (signed) {
+          return addNote(
+            state,
+            deal.id,
+            "Consent Gate Cleared: Signed consent form is verified on file. Ready for treatment.",
+          );
+        }
+        let next = addNote(
+          state,
+          deal.id,
+          "Consent Gate Warning: Consent form is NOT signed yet. Send the Pre-Visit Prep & Consent template before proceeding.",
+        );
+        const taskTitle = `Collect signed consent form from ${deal.name}`;
+        const alreadyOpen = next.tasks.some(
+          (t) => !t.done && t.dealId === deal.id && t.title === taskTitle,
+        );
+        if (!alreadyOpen) {
+          next = addTask(next, {
+            title: taskTitle,
+            due: day(0),
+            dealId: deal.id,
+          });
+        }
+        return next;
+      },
+    },
+  ],
+  recordActions: [
+    {
+      id: "mark-done-deduct-credit",
+      label: "Mark Done & Deduct Credit",
+      objectId: "sessions",
+      run: (record, state) => {
+        const name = String(record.values.name ?? "Treatment");
+        let next = setRecord(
+          state,
+          record.id,
+          (r) => ({ ...r, values: { ...r.values, status: "Done" } }),
+          { rules: true, changedField: "status" },
+        );
+        const relId =
+          typeof record.relations?.membership === "string"
+            ? record.relations.membership
+            : typeof record.values.membership === "string"
+              ? record.values.membership
+              : undefined;
+        let membership: ObjectRecord | undefined = relId
+          ? next.records.find(
+              (r) => r.id === relId && r.object === "memberships",
+            )
+          : undefined;
+        if (!membership && record.dealId) {
+          membership = next.records.find(
+            (r) =>
+              r.object === "memberships" &&
+              r.dealId === record.dealId &&
+              ["active", "trial"].includes(
+                String(r.values.status ?? "").toLowerCase(),
+              ),
+          );
+        }
+        if (membership) {
+          const prevCredits = Number(membership.values.credits ?? 0);
+          const nextCredits = Math.max(0, prevCredits - 1);
+          next = setRecord(
+            next,
+            membership.id,
+            (r) => ({
+              ...r,
+              values: { ...r.values, credits: nextCredits },
+            }),
+            { rules: true, changedField: "credits" },
+          );
+          if (record.dealId) {
+            next = addNote(
+              next,
+              record.dealId,
+              prevCredits > 0
+                ? `Completed "${name}" and deducted 1 credit from ${String(membership.values.name ?? "Membership")} (${prevCredits} -> ${nextCredits} left).`
+                : `Completed "${name}". Linked membership has 0 visit credits remaining.`,
+            );
+          }
+        } else if (record.dealId) {
+          next = addNote(
+            next,
+            record.dealId,
+            `Completed "${name}" (no linked membership found to deduct a credit).`,
+          );
+        }
+        return next;
+      },
+    },
+  ],
+  overviewExtras: [
+    {
+      id: "active-membership-mrr",
+      label: "Active Membership MRR",
+      tone: "accent",
+      value: (state) => {
+        const cur = state.settings?.currency ?? "USD";
+        const mrr = state.records
+          .filter(
+            (r) =>
+              r.object === "memberships" && isActiveStatus(r.values.status),
+          )
+          .reduce((sum, r) => sum + Number(r.values.monthly ?? 0), 0);
+        return formatMoney(mrr, cur);
+      },
+      detail: (state) => {
+        const active = state.records.filter(
+          (r) => r.object === "memberships" && isActiveStatus(r.values.status),
+        );
+        const trials = state.records.filter(
+          (r) =>
+            r.object === "memberships" &&
+            String(r.values.status ?? "").toLowerCase() === "trial",
+        ).length;
+        return `${active.length} active${trials ? ` · ${trials} trial` : ""}`;
+      },
+    },
+    {
+      id: "member-credits-left",
+      label: "Member Credits Left",
+      tone: "positive",
+      value: (state) => {
+        const total = state.records
+          .filter((r) => r.object === "memberships")
+          .reduce((sum, r) => sum + Math.max(0, Number(r.values.credits ?? 0)), 0);
+        return String(total);
+      },
+      detail: () => "Redeemable via Treatments",
+    },
+    {
+      id: "missing-consent",
+      label: "Missing Consent",
+      tone: "warning",
+      value: (state) =>
+        String(state.deals.filter((d) => !d.values.consent).length),
+      detail: (state) => `of ${state.deals.length} guests`,
+    },
+    {
+      id: "follow-ups-due",
+      label: "Follow-Ups Due",
+      value: (state) =>
+        String(
+          state.records.filter(
+            (r) =>
+              r.object === "sessions" &&
+              String(r.values.status ?? "").toLowerCase() === "follow-up due",
+          ).length,
+        ),
+      detail: () => "Scheduled touch-ups",
     },
   ],
   toDeal: (lead) => ({

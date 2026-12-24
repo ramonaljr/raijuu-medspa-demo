@@ -7,6 +7,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { FunnelFlow } from "@/components/funnel/funnel-flow";
 import { CrmDashboard } from "@/components/funnel/crm-dashboard";
 import { CRM_INITIAL_LEADS, type CrmLead } from "@/lib/solene-data";
+import { ingestLiveLead } from "@/components/crm/adapters";
 
 type WorkspaceView = "funnel" | "crm";
 
@@ -45,6 +46,23 @@ export function FunnelWorkspace() {
     setLeads((prev) => [lead, ...prev]);
     setSelectedLeadId(lead.id);
     setNewBadgeCount((n) => n + 1);
+    void ingestLiveLead(
+      {
+        id: lead.id,
+        name: lead.name,
+        email: lead.email,
+        phone: lead.phone,
+        title: lead.treatmentInterest,
+        value: lead.lifetimeValue,
+        score: lead.score,
+        stage: lead.stage,
+        source: lead.source,
+        age: lead.createdAt,
+        ...(lead.consultSlot ? { slot: lead.consultSlot } : {}),
+        live: true,
+      },
+      "/medspa-demo",
+    );
   }, []);
 
   const handleSlotBooked = useCallback(
