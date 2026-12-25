@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Instrument_Serif, Inter } from "next/font/google";
 import { DemoSwitcher } from "@/components/demo-switcher";
 import { PageMotion } from "@/components/page-motion";
+import { SiteChatbot } from "@/components/site-chatbot";
 import { BRAND } from "@/lib/solene-data";
 import "./globals.css";
 
@@ -43,6 +44,7 @@ export default function RootLayout({
         {children}
         <PageMotion />
         <DemoSwitcher />
+        <SiteChatbot />
       </body>
     </html>
   );
