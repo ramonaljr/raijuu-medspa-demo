@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { DemoChatbot, type DemoChatbotConfig } from "@/components/crm/chatbot";
 
 const CONFIG: DemoChatbotConfig = {
@@ -111,5 +112,6 @@ const CONFIG: DemoChatbotConfig = {
 };
 
 export function SiteChatbot() {
-  return <DemoChatbot config={CONFIG} />;
+  const pathname = usePathname();
+  return <DemoChatbot config={CONFIG} pathname={pathname} />;
 }

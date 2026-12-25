@@ -29,6 +29,7 @@ import {
   loadFunnelDraft,
   readBusyEvents,
   saveFunnelDraft,
+  subscribeBusyEvents,
   useFunnelCurrency,
   type CalendarInviteInput,
   type SlotOption,
@@ -261,17 +262,22 @@ export function FunnelFlow({
       if (active && next.length > 0) setAvailableSlots(next);
     };
 
-    const localBusy = readBusyEvents(CRM_LOOK.storageKey);
-    buildSlots(localBusy);
+    const refresh = () => {
+      const localBusy = readBusyEvents(CRM_LOOK.storageKey);
+      buildSlots(localBusy);
+      void fetchLiveBusyEvents(CRM_LOOK.basePath).then((liveBusy) => {
+        if (active && liveBusy.length > 0) {
+          buildSlots([...localBusy, ...liveBusy]);
+        }
+      });
+    };
 
-    void fetchLiveBusyEvents(CRM_LOOK.basePath).then((liveBusy) => {
-      if (active && liveBusy.length > 0) {
-        buildSlots([...localBusy, ...liveBusy]);
-      }
-    });
+    refresh();
+    const unsubscribe = subscribeBusyEvents(CRM_LOOK.storageKey, refresh);
 
     return () => {
       active = false;
+      unsubscribe();
     };
   }, []);
 

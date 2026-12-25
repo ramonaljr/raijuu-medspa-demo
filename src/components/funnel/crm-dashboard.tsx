@@ -670,6 +670,7 @@ const CONFIG: CrmConfig<CrmLead> = {
     age: lead.createdAt,
     slot: lead.consultSlot,
     live: lead.isLiveSubmission,
+    tags: (lead as CrmLead & { tags?: string[] }).tags,
     values: { plan: lead.planLabel, savings: lead.estSavings },
     messages: lead.messages.map((m) => ({
       id: m.id,
@@ -684,6 +685,7 @@ const CONFIG: CrmConfig<CrmLead> = {
       bookedSlotStart?: string;
       bookedSlotEnd?: string;
       bookedResource?: string;
+      tags?: string[];
     };
     const utmKeys = [
       "utm_source",
